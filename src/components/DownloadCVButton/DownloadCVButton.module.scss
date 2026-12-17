@@ -1,0 +1,106 @@
+@use '../../styles/variables' as vars;
+@use '../../styles/mixins' as mix;
+
+.downloadBtn {
+  @include mix.flex-center;
+  gap: 8px;
+  border-radius: vars.$radius-full;
+  font-family: vars.$font-mono;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    background-color vars.$transition-fast,
+    color vars.$transition-fast,
+    border-color vars.$transition-fast;
+
+  &--primary {
+    padding: 14px 24px;
+    font-size: 0.8rem;
+    background-color: var(--color-badge-bg);
+    color: var(--color-badge-text);
+    border: 1px solid var(--color-badge-bg);
+
+    &:hover {
+      background-color: var(--color-cta-bg);
+      color: var(--color-cta-text);
+      border-color: var(--color-border-subtle);
+    }
+  }
+
+  &--outline {
+    padding: 14px 24px;
+    font-size: 0.8rem;
+    background-color: var(--color-bg-secondary);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border-subtle);
+
+    &:hover {
+      background-color: var(--color-badge-bg);
+      color: var(--color-badge-text);
+      border-color: var(--color-badge-bg);
+    }
+  }
+
+  &--compact {
+    padding: 7px 14px;
+    font-size: 0.72rem;
+    background-color: var(--color-bg-tertiary);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border-subtle);
+
+    &:hover {
+      background-color: var(--color-badge-bg);
+      color: var(--color-badge-text);
+      border-color: var(--color-badge-bg);
+    }
+  }
+
+  &--contrast {
+    padding: 8px 16px;
+    font-size: 0.72rem;
+    background-color: var(--color-text-on-contrast);
+    color: var(--color-bg-contrast);
+    border: 1px solid var(--color-border-contrast);
+
+    &:hover {
+      background-color: var(--color-accent);
+      color: var(--color-badge-text);
+      border-color: var(--color-accent);
+    }
+  }
+
+  &--done {
+    background-color: var(--color-badge-bg);
+    color: var(--color-badge-text);
+    border-color: var(--color-badge-bg);
+  }
+
+  &__iconWrap {
+    @include mix.flex-center;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  &__arrow {
+    @include mix.flex-center;
+    transition: transform vars.$transition-fast;
+
+    .downloadBtn:hover & {
+      transform: translateY(2px);
+    }
+  }
+
+  &__spinner {
+    @include mix.flex-center;
+    animation: spin-slow 0.8s linear infinite;
+  }
+
+  &__label {
+    white-space: nowrap;
+  }
+}

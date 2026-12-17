@@ -1,0 +1,92 @@
+@use '../../styles/variables' as vars;
+@use '../../styles/mixins' as mix;
+
+.whatsapp {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: vars.$z-floating;
+
+  &__button {
+    @include mix.flex-center;
+    position: relative;
+    width: 52px;
+    height: 52px;
+    border-radius: vars.$radius-full;
+    background-color: var(--color-badge-bg);
+    color: var(--color-badge-text);
+    border: 1px solid var(--color-border-subtle);
+    transition: transform vars.$transition-fast;
+
+    &:hover {
+      transform: scale(1.06) translateY(-2px);
+
+      .whatsapp__tooltip {
+        opacity: 1;
+        transform: translateX(-8px);
+        pointer-events: auto;
+      }
+    }
+  }
+
+  &__icon {
+    @include mix.flex-center;
+    position: relative;
+    z-index: 2;
+  }
+
+  &__pulse {
+    position: absolute;
+    inset: -3px;
+    border-radius: vars.$radius-full;
+    border: 1.5px solid var(--color-badge-bg);
+    opacity: 0.55;
+    animation: pulse-ring 2.6s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    z-index: 1;
+
+    @include mix.reduced-motion {
+      animation: none;
+    }
+  }
+
+  &__tooltip {
+    position: absolute;
+    right: 100%;
+    margin-right: 10px;
+    padding: 6px 14px;
+    border-radius: vars.$radius-full;
+    background-color: var(--color-bg-solid);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border-subtle);
+    font-family: vars.$font-mono;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity vars.$transition-fast, transform vars.$transition-fast;
+    transform: translateX(0);
+    display: none;
+
+    @include mix.sm {
+      display: block;
+    }
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+}

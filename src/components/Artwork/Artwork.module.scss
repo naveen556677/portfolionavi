@@ -1,0 +1,434 @@
+@use '../../styles/variables' as vars;
+@use '../../styles/mixins' as mix;
+
+.heroCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.76;
+}
+
+.studioPictureCanvas {
+  width: 100%;
+  height: 290px;
+  display: block;
+
+  @include mix.md {
+    height: 360px;
+  }
+}
+
+.projectPictureCanvas {
+  width: 100%;
+  height: 155px;
+  display: block;
+  border-radius: vars.$radius-sm;
+  border: 1px solid var(--color-border-faint);
+  margin-bottom: vars.$spacing-sm;
+}
+
+.featurePictureCanvas {
+  width: 100%;
+  height: 92px;
+  display: block;
+  border-radius: vars.$radius-sm;
+  border: 1px solid var(--color-border-faint);
+}
+
+.orbitSvg {
+  width: 100%;
+  height: 100%;
+  display: block;
+
+  &__bg {
+    fill: var(--color-bg-contrast-alt);
+  }
+
+  &__ringFaint {
+    fill: none;
+    stroke: var(--color-border-contrast);
+    stroke-width: 1;
+  }
+
+  &__ringAccent {
+    fill: none;
+    stroke: var(--color-accent-contrast);
+    stroke-width: 1.5;
+    stroke-dasharray: 20 10 6 10;
+  }
+
+  &__ringSecondary {
+    fill: none;
+    stroke: var(--color-text-on-contrast);
+    stroke-width: 1.25;
+    stroke-dasharray: 6 6;
+    opacity: 0.72;
+  }
+
+  &__ellipse {
+    fill: none;
+    stroke: var(--color-text-on-contrast);
+    stroke-width: 1;
+    opacity: 0.4;
+  }
+
+  &__tick {
+    stroke: var(--color-text-muted-on-contrast);
+    stroke-width: 1.25;
+    opacity: 0.65;
+  }
+
+  &__nodeAccent {
+    fill: var(--color-accent-contrast);
+  }
+
+  &__nodeSecondary {
+    fill: var(--color-text-on-contrast);
+  }
+
+  &__nodeContrast {
+    fill: var(--color-text-on-contrast);
+  }
+
+  &__core {
+    fill: var(--color-bg-contrast);
+    stroke: var(--color-accent-contrast);
+    stroke-width: 1.5;
+  }
+
+  &__bracket {
+    fill: none;
+    stroke: var(--color-text-on-contrast);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &__slash {
+    stroke: var(--color-accent-contrast);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+  }
+
+  &__spinCw {
+    transform-origin: 140px 140px;
+    animation: spin-slow 24s linear infinite;
+
+    @include mix.reduced-motion {
+      animation: none;
+    }
+  }
+
+  &__spinCcw {
+    transform-origin: 140px 140px;
+    animation: spin-reverse 18s linear infinite;
+
+    @include mix.reduced-motion {
+      animation: none;
+    }
+  }
+
+  &__corePulse {
+    transform-origin: 140px 140px;
+    animation: core-breathe 3.4s ease-in-out infinite;
+
+    @include mix.reduced-motion {
+      animation: none;
+    }
+  }
+}
+
+.projectCover {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: vars.$radius-sm;
+  overflow: hidden;
+  border: 1px solid var(--color-border-faint);
+  background-color: var(--color-bg-secondary);
+  margin-bottom: vars.$spacing-sm;
+
+  &--contrast {
+    border-color: var(--color-border-contrast);
+    background-color: var(--color-bg-contrast-alt);
+  }
+
+  &__svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  &__grid {
+    fill: none;
+    stroke: var(--color-border-faint);
+    stroke-width: 1;
+  }
+
+  &__gridContrast {
+    fill: none;
+    stroke: var(--color-border-contrast);
+    stroke-width: 1;
+    opacity: 0.45;
+  }
+
+  &__panel {
+    fill: var(--color-bg-solid);
+    stroke: var(--color-border-subtle);
+    stroke-width: 1.5;
+  }
+
+  &__panelContrast {
+    fill: var(--color-bg-contrast);
+    stroke: var(--color-border-contrast);
+    stroke-width: 1.5;
+  }
+
+  &__accentLine {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-dasharray: 6 6;
+  }
+
+  &__accentLineFlow {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-dasharray: 6 6;
+    animation: svg-dash-flow 1.4s linear infinite;
+
+    @include mix.reduced-motion {
+      animation: none;
+    }
+  }
+
+  &__accentLineContrast {
+    fill: none;
+    stroke: var(--color-accent-contrast);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-dasharray: 6 6;
+  }
+
+  &__accentLineContrastFlow {
+    fill: none;
+    stroke: var(--color-accent-contrast);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-dasharray: 6 6;
+    animation: svg-dash-flow 1.4s linear infinite;
+
+    @include mix.reduced-motion {
+      animation: none;
+    }
+  }
+
+  &__secondaryLine {
+    fill: none;
+    stroke: var(--color-accent-secondary);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  &__node {
+    fill: var(--color-accent);
+  }
+
+  &__nodeContrast {
+    fill: var(--color-accent-contrast);
+  }
+
+  &__nodeSecondary {
+    fill: var(--color-accent-secondary);
+  }
+
+  &__inkBar {
+    fill: var(--color-text-primary);
+    opacity: 0.75;
+  }
+
+  &__inkBarContrast {
+    fill: var(--color-text-on-contrast);
+    opacity: 0.8;
+  }
+
+  &__mutedBar {
+    fill: var(--color-text-tertiary);
+    opacity: 0.35;
+  }
+
+  &__mutedBarContrast {
+    fill: var(--color-text-muted-on-contrast);
+    opacity: 0.45;
+  }
+}
+
+.topologySvg {
+  width: 100%;
+  height: auto;
+  display: block;
+
+  &__bg {
+    fill: var(--color-bg-solid);
+  }
+
+  &__gridLine {
+    stroke: var(--color-border-faint);
+    stroke-width: 1;
+  }
+
+  &__frame {
+    fill: var(--color-bg-secondary);
+    stroke: var(--color-border-subtle);
+    stroke-width: 2;
+  }
+
+  &__frameInner {
+    fill: var(--color-bg-tertiary);
+    stroke: var(--color-border-faint);
+    stroke-width: 1.5;
+  }
+
+  &__wireAccent {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+
+  &__wireDashed {
+    fill: none;
+    stroke: var(--color-text-primary);
+    stroke-width: 1.75;
+    stroke-dasharray: 5 5;
+    opacity: 0.7;
+  }
+
+  &__wireDashedFlow {
+    fill: none;
+    stroke: var(--color-text-primary);
+    stroke-width: 1.75;
+    stroke-dasharray: 5 5;
+    opacity: 0.78;
+    animation: svg-dash-flow 1.6s linear infinite;
+
+    @include mix.reduced-motion {
+      animation: none;
+    }
+  }
+
+  &__wireSecondary {
+    fill: none;
+    stroke: var(--color-accent-secondary);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+  }
+
+  &__accentBlock {
+    fill: var(--color-accent);
+  }
+
+  &__secondaryBlock {
+    fill: var(--color-accent-secondary);
+  }
+
+  &__inkBlock {
+    fill: var(--color-text-primary);
+  }
+
+  &__mutedBlock {
+    fill: var(--color-text-tertiary);
+    opacity: 0.4;
+  }
+
+  &__nodeCircle {
+    fill: var(--color-bg-solid);
+    stroke: var(--color-accent);
+    stroke-width: 2.5;
+  }
+
+  &__nodePin {
+    fill: var(--color-bg-solid);
+    stroke: var(--color-text-primary);
+    stroke-width: 2;
+  }
+
+  &__packet {
+    fill: var(--color-accent);
+    stroke: var(--color-bg-solid);
+    stroke-width: 1.5;
+  }
+
+  &__packetSecondary {
+    fill: var(--color-text-primary);
+    stroke: var(--color-bg-solid);
+    stroke-width: 1.5;
+  }
+}
+
+.divider {
+  width: 100%;
+  padding: vars.$spacing-md 0;
+  overflow: hidden;
+  pointer-events: none;
+
+  &__svg {
+    width: 100%;
+    height: 36px;
+    display: block;
+  }
+
+  &__line {
+    fill: none;
+    stroke: var(--color-border-subtle);
+    stroke-width: 1.25;
+  }
+
+  &__accent {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 1.75;
+  }
+
+  &__diamond {
+    fill: var(--color-accent);
+  }
+
+  &__node {
+    fill: var(--color-bg);
+    stroke: var(--color-accent-secondary);
+    stroke-width: 1.75;
+  }
+}
+
+@keyframes svg-dash-flow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes core-breathe {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}

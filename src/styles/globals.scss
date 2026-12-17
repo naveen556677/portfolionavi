@@ -1,0 +1,171 @@
+@use 'variables' as vars;
+@use 'mixins' as mix;
+@use 'animations';
+@use 'themes';
+
+// Active Font Presets driven by [data-font] on <html>
+:root,
+[data-font='inter'] {
+  --font-active-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-active-display: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+[data-font='space-grotesk'] {
+  --font-active-sans: var(--font-space-grotesk), var(--font-inter), sans-serif;
+  --font-active-display: var(--font-space-grotesk), var(--font-inter), sans-serif;
+}
+
+[data-font='playfair'] {
+  --font-active-sans: var(--font-playfair), Georgia, serif;
+  --font-active-display: var(--font-playfair), Georgia, serif;
+}
+
+[data-font='jetbrains-mono'] {
+  --font-active-sans: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-active-display: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+// Modern CSS Reset
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+body {
+  font-family: vars.$font-sans;
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  line-height: 1.55;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background-color vars.$transition-smooth, color vars.$transition-smooth;
+}
+
+body.mobile-nav-locked {
+  overflow: hidden;
+}
+
+::selection {
+  background-color: var(--color-badge-bg);
+  color: var(--color-badge-text);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color vars.$transition-fast;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  outline: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+input,
+textarea,
+button,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+// Global utility containers
+.container {
+  @include mix.container;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Scrollbar styling
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-subtle);
+  border-radius: vars.$radius-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
+// Reduced Motion rules
+@include mix.reduced-motion {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

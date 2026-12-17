@@ -1,0 +1,416 @@
+@use '../../styles/variables' as vars;
+@use '../../styles/mixins' as mix;
+
+.contact {
+  padding: vars.$spacing-4xl 0;
+  position: relative;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: vars.$spacing-lg;
+
+    @include mix.lg {
+      grid-template-columns: 1fr 1.25fr;
+      align-items: stretch;
+    }
+  }
+
+  &__infoCard {
+    background-color: var(--color-bg-secondary);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: vars.$radius-lg;
+    padding: vars.$spacing-xl;
+    @include mix.flex-col;
+
+    @include mix.md {
+      padding: vars.$spacing-2xl;
+    }
+
+    @include mix.xs {
+      padding: vars.$spacing-lg;
+    }
+  }
+
+  &__formCard {
+    background-color: var(--color-bg-solid);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: vars.$radius-lg;
+    padding: vars.$spacing-xl;
+
+    @include mix.md {
+      padding: vars.$spacing-2xl;
+    }
+
+    @include mix.xs {
+      padding: vars.$spacing-lg;
+    }
+  }
+
+  &__kicker {
+    display: block;
+    font-family: vars.$font-mono;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--color-text-tertiary);
+    margin-bottom: 6px;
+  }
+
+  &__cardTitle {
+    font-family: vars.$font-display;
+    font-size: 2rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 1;
+    color: var(--color-text-primary);
+    margin-bottom: vars.$spacing-xs;
+  }
+
+  &__cardSubtitle {
+    font-size: 0.92rem;
+    color: var(--color-text-secondary);
+    margin-bottom: vars.$spacing-xl;
+  }
+
+  &__channels {
+    @include mix.flex-col;
+    gap: vars.$spacing-sm;
+    margin-bottom: vars.$spacing-xl;
+  }
+
+  &__channelItem {
+    display: flex;
+    align-items: center;
+    gap: vars.$spacing-md;
+    padding: vars.$spacing-md;
+    background-color: var(--color-bg-solid);
+    border: 1px solid var(--color-border-faint);
+    border-radius: vars.$radius-md;
+    transition: border-color vars.$transition-fast;
+
+    &:hover {
+      border-color: var(--color-border-hover);
+    }
+  }
+
+  &__channelIconWrap {
+    @include mix.flex-center;
+    width: 40px;
+    height: 40px;
+    border-radius: vars.$radius-full;
+    background-color: var(--color-bg-tertiary);
+    border: 1px solid var(--color-border-faint);
+    color: var(--color-text-primary);
+    flex-shrink: 0;
+  }
+
+  &__channelDetails {
+    @include mix.flex-col;
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__channelLabel {
+    font-family: vars.$font-mono;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-tertiary);
+  }
+
+  &__channelLink {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    @include mix.truncate;
+
+    &:hover {
+      color: var(--color-accent);
+    }
+  }
+
+  &__channelValue {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+  }
+
+  &__copyBtn {
+    @include mix.flex-center;
+    width: 34px;
+    height: 34px;
+    border-radius: vars.$radius-full;
+    color: var(--color-text-secondary);
+    background-color: var(--color-bg-tertiary);
+    border: 1px solid var(--color-border-faint);
+    flex-shrink: 0;
+    transition: background-color vars.$transition-fast, color vars.$transition-fast;
+
+    &:hover {
+      background-color: var(--color-badge-bg);
+      color: var(--color-badge-text);
+    }
+  }
+
+  &__socialSection {
+    padding-top: vars.$spacing-lg;
+    border-top: 1px solid var(--color-border-faint);
+    margin-top: auto;
+  }
+
+  &__socialTitle {
+    font-family: vars.$font-mono;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--color-text-tertiary);
+    margin-bottom: vars.$spacing-md;
+  }
+
+  &__socialGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: vars.$spacing-sm;
+
+    @include mix.sm {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  &__socialCard {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background-color: var(--color-bg-solid);
+    border: 1px solid var(--color-border-faint);
+    border-radius: vars.$radius-md;
+    transition: border-color vars.$transition-fast, transform vars.$transition-fast;
+
+    &:hover {
+      border-color: var(--color-border-hover);
+      transform: translateY(-2px);
+    }
+  }
+
+  &__socialIcon {
+    color: var(--color-text-primary);
+    flex-shrink: 0;
+  }
+
+  &__socialMeta {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__socialName {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+  }
+
+  &__socialHandle {
+    display: block;
+    font-family: vars.$font-mono;
+    font-size: 0.7rem;
+    color: var(--color-text-tertiary);
+    @include mix.truncate;
+  }
+
+  &__socialArrow {
+    color: var(--color-text-tertiary);
+    flex-shrink: 0;
+  }
+
+  // Form
+  &__form {
+    @include mix.flex-col;
+    gap: vars.$spacing-md;
+  }
+
+  &__topicGroup {
+    @include mix.flex-col;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  &__topicPills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  &__topicPill {
+    position: relative;
+    padding: 6px 14px;
+    border-radius: vars.$radius-full;
+    border: 1px solid var(--color-border-subtle);
+    background-color: var(--color-bg-tertiary);
+    font-family: vars.$font-mono;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    overflow: hidden;
+    transition: color vars.$transition-fast, border-color vars.$transition-fast;
+
+    &:hover {
+      border-color: var(--color-border-hover);
+      color: var(--color-text-primary);
+    }
+
+    &--active {
+      color: var(--color-badge-text);
+      border-color: var(--color-badge-bg);
+
+      &:hover {
+        color: var(--color-badge-text);
+      }
+    }
+  }
+
+  &__topicActiveBg {
+    position: absolute;
+    inset: 0;
+    border-radius: vars.$radius-full;
+    background-color: var(--color-badge-bg);
+    z-index: 0;
+  }
+
+  &__topicLabel {
+    position: relative;
+    z-index: 1;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: vars.$spacing-md;
+
+    @include mix.sm {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  &__field {
+    @include mix.flex-col;
+    gap: 6px;
+  }
+
+  &__label {
+    font-family: vars.$font-mono;
+    font-size: 0.74rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-text-primary);
+  }
+
+  &__input,
+  &__textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: vars.$radius-md;
+    border: 1px solid var(--color-border-subtle);
+    background-color: var(--color-input-bg);
+    color: var(--color-text-primary);
+    font-size: 0.925rem;
+    transition: border-color vars.$transition-fast;
+
+    &:focus {
+      outline: none;
+      border-color: var(--color-border-hover);
+    }
+
+    &::placeholder {
+      color: var(--color-text-tertiary);
+      opacity: 0.75;
+    }
+  }
+
+  &__textarea {
+    resize: vertical;
+    min-height: 112px;
+  }
+
+  &__submitBtn {
+    @include mix.flex-center;
+    gap: 8px;
+    padding: 14px 28px;
+    border-radius: vars.$radius-full;
+    background-color: var(--color-badge-bg);
+    color: var(--color-badge-text);
+    font-family: vars.$font-mono;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: vars.$spacing-xs;
+    transition: transform vars.$transition-fast, opacity vars.$transition-fast;
+
+    &:hover:not(:disabled) {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    &:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+  }
+
+  &__submitIcon {
+    transition: transform vars.$transition-fast;
+
+    .contact__submitBtn:hover & {
+      transform: translateX(3px);
+    }
+  }
+
+  // Success Box
+  &__successBox {
+    @include mix.flex-col;
+    align-items: center;
+    text-align: center;
+    padding: vars.$spacing-3xl vars.$spacing-md;
+  }
+
+  &__successIcon {
+    color: var(--color-text-primary);
+    margin-bottom: vars.$spacing-md;
+  }
+
+  &__successTitle {
+    font-family: vars.$font-display;
+    font-size: 2rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--color-text-primary);
+    margin-bottom: vars.$spacing-xs;
+  }
+
+  &__successDesc {
+    font-size: 0.95rem;
+    color: var(--color-text-secondary);
+    max-width: 400px;
+    margin-bottom: vars.$spacing-xl;
+  }
+
+  &__btnSecondary {
+    padding: 10px 22px;
+    border-radius: vars.$radius-full;
+    background-color: var(--color-bg-tertiary);
+    border: 1px solid var(--color-border-subtle);
+    color: var(--color-text-primary);
+    font-family: vars.$font-mono;
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: border-color vars.$transition-fast;
+
+    &:hover {
+      border-color: var(--color-border-hover);
+    }
+  }
+}

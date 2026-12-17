@@ -1,0 +1,340 @@
+@use '../../styles/variables' as vars;
+@use '../../styles/mixins' as mix;
+
+.petDock {
+  position: fixed;
+  bottom: 14px;
+  left: 0;
+  z-index: vars.$z-floating;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform;
+
+  &__bubble {
+    position: absolute;
+    bottom: 98px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 5px 11px;
+    border-radius: vars.$radius-full;
+    background-color: var(--color-badge-bg);
+    color: var(--color-badge-text);
+    border: 1px solid var(--color-border-subtle);
+    box-shadow: var(--shadow-hover);
+    font-family: vars.$font-mono;
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    pointer-events: none;
+
+    @include mix.xs {
+      max-width: min(220px, calc(100vw - 48px));
+      white-space: normal;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    &--sleep {
+      background-color: var(--color-bg-solid);
+      color: var(--color-text-secondary);
+    }
+  }
+
+  &__burst {
+    position: absolute;
+    bottom: 66px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--color-accent);
+    pointer-events: none;
+  }
+
+  &__switcher {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px;
+    margin-bottom: 4px;
+    border-radius: vars.$radius-full;
+    background-color: var(--color-bg-solid);
+    border: 1px solid var(--color-border-subtle);
+    box-shadow: var(--shadow-hover);
+    opacity: 0;
+    transform: translateY(6px) scale(0.95);
+    pointer-events: none;
+    transition: opacity 180ms ease, transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+
+    &--open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+  }
+
+  &:focus-within &__switcher {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  &__swapBtn {
+    padding: 3px 8px;
+    border-radius: vars.$radius-full;
+    font-family: vars.$font-mono;
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    transition: background-color vars.$transition-fast, color vars.$transition-fast;
+
+    &:hover {
+      color: var(--color-text-primary);
+    }
+
+    &--active {
+      background-color: var(--color-badge-bg);
+      color: var(--color-badge-text);
+
+      &:hover {
+        color: var(--color-badge-text);
+      }
+    }
+  }
+
+  &__followBtn {
+    @include mix.flex-center;
+    width: 20px;
+    height: 20px;
+    border-radius: vars.$radius-full;
+    color: var(--color-text-tertiary);
+    transition: background-color vars.$transition-fast, color vars.$transition-fast;
+
+    &:hover {
+      color: var(--color-text-primary);
+    }
+
+    &--active {
+      background-color: var(--color-accent-subtle);
+      color: var(--color-accent);
+    }
+  }
+
+  &__closeBtn {
+    @include mix.flex-center;
+    width: 20px;
+    height: 20px;
+    border-radius: vars.$radius-full;
+    color: var(--color-text-tertiary);
+    transition: background-color vars.$transition-fast, color vars.$transition-fast;
+
+    &:hover {
+      background-color: var(--color-bg-tertiary);
+      color: var(--color-text-primary);
+    }
+  }
+
+  &__spriteBtn {
+    @include mix.flex-center;
+    width: 58px;
+    height: 58px;
+    padding: 0;
+    border-radius: vars.$radius-full;
+    cursor: grab;
+    touch-action: none;
+
+    &--left .petSvg {
+      transform: scaleX(-1);
+    }
+
+    &--walk {
+      animation: pet-hop 0.36s ease-in-out infinite;
+    }
+
+    &--drag {
+      cursor: grabbing;
+    }
+
+    &--sleep {
+      opacity: 0.85;
+      transform: translateY(4px);
+    }
+
+    @include mix.reduced-motion {
+      animation: none;
+    }
+  }
+
+  &__tiltWrap {
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    will-change: transform;
+  }
+}
+
+.petSvg {
+  width: 56px;
+  height: 56px;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 6px 10px var(--color-accent-glow));
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  &__body {
+    fill: var(--color-bg-solid);
+    stroke: var(--color-text-primary);
+    stroke-width: 2.2;
+    stroke-linejoin: round;
+  }
+
+  &__screen {
+    fill: var(--color-bg-contrast);
+    stroke: var(--color-border-hover);
+    stroke-width: 1.5;
+  }
+
+  &__accentFill {
+    fill: var(--color-accent);
+    transition: transform 200ms ease;
+  }
+
+  &__antennaActive {
+    transform: scale(1.28);
+    transform-origin: 32px 6px;
+  }
+
+  &__eyeTracker {
+    will-change: transform;
+  }
+
+  &__eyeAccent {
+    fill: var(--color-accent-contrast);
+  }
+
+  &__eyeLine {
+    fill: none;
+    stroke: var(--color-accent-contrast);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &__stroke {
+    stroke: var(--color-text-primary);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+  }
+
+  &__strokeMuted {
+    stroke: var(--color-text-tertiary);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+
+  &__limbLeft,
+  &__limbRight {
+    fill: var(--color-text-primary);
+  }
+
+  &__limbDangle {
+    transform-origin: center top;
+    animation: limb-wiggle 0.25s ease-in-out infinite alternate;
+  }
+
+  &__limbDangleAlt {
+    transform-origin: center top;
+    animation: limb-wiggle 0.25s ease-in-out infinite alternate-reverse;
+  }
+
+  &__tail {
+    fill: none;
+    stroke: var(--color-text-primary);
+    stroke-width: 3;
+    stroke-linecap: round;
+    transform-origin: 15px 47px;
+    animation: cat-tail 2.4s ease-in-out infinite;
+
+    &--excited {
+      animation: cat-tail 0.65s ease-in-out infinite;
+    }
+
+    @include mix.reduced-motion {
+      animation: none;
+    }
+  }
+
+  &__orbitRing {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 1.8;
+    stroke-dasharray: 5 4;
+  }
+
+  &__ringSpin {
+    transform-origin: 32px 32px;
+    animation: pet-orbit-spin 8s linear infinite;
+
+    @include mix.reduced-motion {
+      animation: none;
+    }
+  }
+
+  &__blink {
+    transform-origin: center 30px;
+    animation: pet-blink 4.2s infinite;
+
+    @include mix.reduced-motion {
+      animation: none;
+    }
+  }
+}
+
+@keyframes pet-hop {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes limb-wiggle {
+  from {
+    transform: rotate(-14deg);
+  }
+  to {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes cat-tail {
+  0%, 100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes pet-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pet-blink {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}

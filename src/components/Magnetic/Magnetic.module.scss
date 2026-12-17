@@ -1,0 +1,8 @@
+@use '../../styles/variables' as vars;
+
+.magnetic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+}

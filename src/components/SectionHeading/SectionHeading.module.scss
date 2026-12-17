@@ -1,0 +1,119 @@
+@use '../../styles/variables' as vars;
+@use '../../styles/mixins' as mix;
+
+.heading {
+  margin-bottom: vars.$spacing-2xl;
+  padding-bottom: vars.$spacing-xl;
+  border-bottom: 1px solid var(--color-border-subtle);
+
+  &--center {
+    text-align: center;
+
+    .heading__topRow {
+      justify-content: center;
+    }
+
+    .heading__split {
+      grid-template-columns: 1fr;
+      justify-items: center;
+    }
+
+    .heading__description {
+      max-width: 640px;
+    }
+  }
+
+  &--left {
+    text-align: left;
+  }
+
+  &__topRow {
+    display: flex;
+    align-items: center;
+    margin-bottom: vars.$spacing-md;
+  }
+
+  &__badge {
+    display: inline-block;
+    font-family: vars.$font-mono;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+  }
+
+  &__split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: vars.$spacing-md;
+    align-items: end;
+
+    @include mix.lg {
+      grid-template-columns: 1.4fr 1fr;
+      gap: vars.$spacing-2xl;
+    }
+  }
+
+  &__title {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.24em;
+    row-gap: 0.08em;
+    font-family: vars.$font-display;
+    font-size: 2.75rem;
+    font-weight: 800;
+    line-height: 0.96;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+    color: var(--color-text-primary);
+
+    @include mix.sm {
+      font-size: 3.5rem;
+    }
+
+    @include mix.md {
+      font-size: 4.25rem;
+    }
+  }
+
+  &__wordMask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+
+  &__wordInner {
+    display: inline-block;
+    position: relative;
+    will-change: transform, opacity;
+  }
+
+  &__accentWord {
+    color: var(--color-accent);
+  }
+
+  &__accentUnderline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    border-radius: vars.$radius-full;
+    background-color: var(--color-border-accent);
+    transform-origin: left center;
+  }
+
+  &__description {
+    font-size: 0.975rem;
+    line-height: 1.65;
+    color: var(--color-text-secondary);
+    max-width: 460px;
+
+    @include mix.md {
+      font-size: 1.05rem;
+    }
+  }
+}

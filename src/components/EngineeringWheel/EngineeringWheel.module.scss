@@ -1,0 +1,204 @@
+@use '../../styles/variables' as vars;
+@use '../../styles/mixins' as mix;
+
+.wheel {
+  margin-top: vars.$spacing-2xl;
+  padding: vars.$spacing-xl;
+  border-radius: vars.$radius-lg;
+  border: 1px solid var(--color-border-subtle);
+  background-color: var(--color-bg-solid);
+  overflow: hidden;
+
+  &__header {
+    @include mix.flex-between;
+    flex-wrap: wrap;
+    gap: vars.$spacing-sm;
+    margin-bottom: vars.$spacing-lg;
+    padding-bottom: vars.$spacing-sm;
+    border-bottom: 1px solid var(--color-border-faint);
+  }
+
+  &__kicker,
+  &__coords {
+    font-family: vars.$font-mono;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--color-text-tertiary);
+  }
+
+  &__coords {
+    color: var(--color-accent);
+  }
+
+  &__stage {
+    display: none;
+
+    @include mix.md {
+      display: flex;
+      position: relative;
+      align-items: center;
+      justify-content: center;
+      height: 490px;
+      width: 100%;
+    }
+  }
+
+  &__ringOuter {
+    position: absolute;
+    width: 390px;
+    height: 390px;
+    border-radius: vars.$radius-full;
+    border: 1px dashed var(--color-border-subtle);
+    pointer-events: none;
+  }
+
+  &__ringInner {
+    position: absolute;
+    width: 224px;
+    height: 224px;
+    border-radius: vars.$radius-full;
+    border: 1px solid var(--color-border-faint);
+    background-color: var(--color-bg-secondary);
+    pointer-events: none;
+  }
+
+  &__center {
+    position: relative;
+    z-index: 3;
+    @include mix.flex-col;
+    align-items: center;
+    text-align: center;
+    max-width: 190px;
+    gap: 4px;
+  }
+
+  &__centerYear {
+    font-family: vars.$font-mono;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 3px 10px;
+    border-radius: vars.$radius-full;
+    background-color: var(--color-badge-bg);
+    color: var(--color-badge-text);
+    margin-bottom: 4px;
+  }
+
+  &__centerTitle {
+    font-family: vars.$font-display;
+    font-size: 1.55rem;
+    font-weight: 800;
+    line-height: 1.02;
+    text-transform: uppercase;
+    color: var(--color-text-primary);
+
+    em {
+      font-style: italic;
+      color: var(--color-accent);
+    }
+  }
+
+  &__centerSub {
+    font-family: vars.$font-mono;
+    font-size: 0.64rem;
+    color: var(--color-text-tertiary);
+  }
+
+  &__rotor {
+    position: absolute;
+    width: 390px;
+    height: 390px;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  &__spoke {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    @for $i from 0 through 7 {
+      &--#{$i} {
+        transform: rotate(#{$i * 45}deg);
+      }
+    }
+  }
+
+  &__spokeEnd {
+    position: absolute;
+    top: -32px;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: auto;
+  }
+
+  &__counter {
+    will-change: transform;
+  }
+
+  &__card {
+    @include mix.flex-col;
+    align-items: flex-start;
+    width: 138px;
+    padding: 10px 12px;
+    border-radius: vars.$radius-md;
+    background-color: var(--color-bg-solid);
+    border: 1px solid var(--color-border-subtle);
+    box-shadow: var(--shadow-hover);
+    transition: border-color vars.$transition-fast, background-color vars.$transition-fast;
+
+    &:hover {
+      border-color: var(--color-accent);
+      background-color: var(--color-bg-secondary);
+    }
+
+    @for $i from 0 through 7 {
+      &--#{$i} {
+        transform: rotate(#{$i * -45}deg);
+      }
+    }
+  }
+
+  &__cardIdx {
+    font-family: vars.$font-mono;
+    font-size: 0.62rem;
+    font-weight: 700;
+    color: var(--color-accent);
+  }
+
+  &__cardTitle {
+    font-family: vars.$font-display;
+    font-size: 1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--color-text-primary);
+    line-height: 1.1;
+  }
+
+  &__cardSub {
+    font-family: vars.$font-mono;
+    font-size: 0.6rem;
+    color: var(--color-text-tertiary);
+    white-space: nowrap;
+  }
+
+  &__mobileGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: vars.$spacing-sm;
+
+    @include mix.md {
+      display: none;
+    }
+  }
+
+  &__mobileCard {
+    @include mix.flex-col;
+    gap: 2px;
+    padding: vars.$spacing-md;
+    border-radius: vars.$radius-md;
+    border: 1px solid var(--color-border-faint);
+    background-color: var(--color-bg-secondary);
+  }
+}

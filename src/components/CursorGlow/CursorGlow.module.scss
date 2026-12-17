@@ -1,0 +1,103 @@
+@use '../../styles/variables' as vars;
+@use '../../styles/mixins' as mix;
+
+.cursorLayer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: vars.$z-cursor;
+  opacity: 0;
+  transition: opacity 220ms ease;
+
+  &--visible {
+    opacity: 1;
+  }
+
+  @include mix.reduced-motion {
+    display: none;
+  }
+
+  @media (hover: none), (pointer: coarse) {
+    display: none;
+  }
+}
+
+.cursorGlow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 280px;
+  height: 280px;
+  border-radius: vars.$radius-full;
+  background: radial-gradient(circle, var(--color-accent-subtle) 0%, transparent 70%);
+  pointer-events: none;
+  filter: blur(40px);
+  will-change: transform;
+}
+
+.cursorFollower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: vars.$radius-full;
+  border: 1.5px solid var(--color-border-hover);
+  background-color: transparent;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  will-change: transform, width, height;
+  transition:
+    width 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    height 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    padding 200ms ease;
+
+  &--interactive {
+    width: 46px;
+    height: 46px;
+    border-color: var(--color-accent);
+    background-color: var(--color-accent-subtle);
+  }
+
+  &--pill {
+    width: auto;
+    min-width: 82px;
+    height: 34px;
+    padding: 0 14px;
+    background-color: var(--color-badge-bg);
+    border-color: var(--color-badge-bg);
+    box-shadow: var(--shadow-hover);
+  }
+
+  &__label {
+    font-family: vars.$font-mono;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--color-badge-text);
+  }
+}
+
+.cursorDot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: vars.$radius-full;
+  background-color: var(--color-accent);
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition: opacity 150ms ease, transform 150ms ease;
+
+  &--hidden {
+    opacity: 0;
+  }
+}

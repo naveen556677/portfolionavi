@@ -1,0 +1,295 @@
+@use '../../styles/variables' as vars;
+@use '../../styles/mixins' as mix;
+
+.settings {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: vars.$z-settings;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: vars.$spacing-sm;
+
+  @include mix.xs {
+    bottom: 16px;
+    left: 16px;
+  }
+
+  &__trigger {
+    @include mix.flex-center;
+    gap: 8px;
+    padding: 11px 16px;
+    border-radius: vars.$radius-full;
+    background-color: var(--color-bg-solid);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border-subtle);
+    box-shadow: var(--shadow-card);
+    font-family: vars.$font-mono;
+    font-size: 0.74rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: border-color vars.$transition-fast, background-color vars.$transition-fast, color vars.$transition-fast;
+
+    &:hover,
+    &--open {
+      border-color: var(--color-accent);
+      background-color: var(--color-badge-bg);
+      color: var(--color-badge-text);
+    }
+  }
+
+  &__triggerLabel {
+    display: none;
+
+    @include mix.sm {
+      display: inline;
+    }
+  }
+
+  &__panel {
+    width: min(320px, calc(100vw - 32px));
+    max-height: calc(100vh - 110px);
+    overflow-y: auto;
+    background-color: var(--color-bg-solid);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: vars.$radius-lg;
+    box-shadow: var(--shadow-hover);
+    padding: vars.$spacing-md;
+    @include mix.flex-col;
+    gap: vars.$spacing-md;
+  }
+
+  &__header {
+    @include mix.flex-between;
+    padding-bottom: vars.$spacing-sm;
+    border-bottom: 1px solid var(--color-border-faint);
+  }
+
+  &__headerTitleWrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-accent);
+  }
+
+  &__title {
+    font-family: vars.$font-mono;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-text-primary);
+  }
+
+  &__closeBtn {
+    @include mix.flex-center;
+    width: 28px;
+    height: 28px;
+    border-radius: vars.$radius-full;
+    border: 1px solid var(--color-border-subtle);
+    color: var(--color-text-secondary);
+    transition: border-color vars.$transition-fast, color vars.$transition-fast;
+
+    &:hover {
+      border-color: var(--color-accent);
+      color: var(--color-text-primary);
+    }
+  }
+
+  &__section {
+    @include mix.flex-col;
+    gap: vars.$spacing-sm;
+  }
+
+  &__labelRow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-text-tertiary);
+  }
+
+  &__sectionLabel {
+    font-family: vars.$font-mono;
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  &__themeGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+
+  &__themeBtn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: vars.$radius-md;
+    background-color: var(--color-bg-secondary);
+    border: 1px solid var(--color-border-faint);
+    color: var(--color-text-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-align: left;
+    transition: border-color vars.$transition-fast, color vars.$transition-fast, background-color vars.$transition-fast;
+
+    &:hover {
+      border-color: var(--color-border-hover);
+      color: var(--color-text-primary);
+    }
+
+    &--active {
+      border-color: var(--color-accent);
+      background-color: var(--color-accent-subtle);
+      color: var(--color-text-primary);
+    }
+  }
+
+  &__swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: vars.$radius-full;
+    border: 1px solid var(--color-border-subtle);
+    flex-shrink: 0;
+
+    &--amber {
+      background: linear-gradient(135deg, var(--swatch-amber-a) 50%, var(--swatch-amber-b) 50%);
+    }
+
+    &--paper {
+      background: linear-gradient(135deg, var(--swatch-paper-a) 50%, var(--swatch-paper-b) 50%);
+    }
+
+    &--sage {
+      background: linear-gradient(135deg, var(--swatch-sage-a) 50%, var(--swatch-sage-b) 50%);
+    }
+
+    &--cobalt {
+      background: linear-gradient(135deg, var(--swatch-cobalt-a) 50%, var(--swatch-cobalt-b) 50%);
+    }
+
+    &--espresso {
+      background: linear-gradient(135deg, var(--swatch-espresso-a) 50%, var(--swatch-espresso-b) 50%);
+    }
+  }
+
+  &__themeName {
+    flex: 1;
+    min-width: 0;
+    @include mix.truncate;
+  }
+
+  &__check {
+    color: var(--color-accent);
+    flex-shrink: 0;
+  }
+
+  &__fontList {
+    @include mix.flex-col;
+    gap: 6px;
+  }
+
+  &__fontBtn {
+    @include mix.flex-between;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: vars.$radius-md;
+    background-color: var(--color-bg-secondary);
+    border: 1px solid var(--color-border-faint);
+    color: var(--color-text-secondary);
+    font-size: 0.82rem;
+    transition: border-color vars.$transition-fast, color vars.$transition-fast, background-color vars.$transition-fast;
+
+    &--inter {
+      font-family: var(--font-inter), sans-serif;
+    }
+
+    &--space-grotesk {
+      font-family: var(--font-space-grotesk), sans-serif;
+    }
+
+    &--playfair {
+      font-family: var(--font-playfair), serif;
+    }
+
+    &--jetbrains-mono {
+      font-family: var(--font-jetbrains-mono), monospace;
+    }
+
+    &:hover {
+      border-color: var(--color-border-hover);
+      color: var(--color-text-primary);
+    }
+
+    &--active {
+      border-color: var(--color-accent);
+      background-color: var(--color-accent-subtle);
+      color: var(--color-text-primary);
+    }
+  }
+
+  &__fontName {
+    font-weight: 600;
+  }
+
+  &__fontSample {
+    font-size: 0.7rem;
+    color: var(--color-text-tertiary);
+  }
+
+  &__petGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+
+  &__petBtn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 10px;
+    border-radius: vars.$radius-md;
+    background-color: var(--color-bg-secondary);
+    border: 1px solid var(--color-border-faint);
+    color: var(--color-text-secondary);
+    font-size: 0.76rem;
+    font-weight: 600;
+    transition: border-color vars.$transition-fast, color vars.$transition-fast, background-color vars.$transition-fast;
+
+    &:hover {
+      border-color: var(--color-border-hover);
+      color: var(--color-text-primary);
+    }
+
+    &--active {
+      border-color: var(--color-accent);
+      background-color: var(--color-accent-subtle);
+      color: var(--color-text-primary);
+
+      .settings__petTag {
+        background-color: var(--color-accent);
+        color: var(--color-badge-text);
+      }
+    }
+  }
+
+  &__petTag {
+    font-family: vars.$font-mono;
+    font-size: 0.62rem;
+    font-weight: 700;
+    padding: 2px 5px;
+    border-radius: vars.$radius-sm;
+    background-color: var(--color-bg-tertiary);
+    color: var(--color-text-primary);
+  }
+
+  &__petLabel {
+    @include mix.truncate;
+  }
+}

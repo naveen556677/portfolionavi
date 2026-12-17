@@ -1,0 +1,377 @@
+@use '../../styles/variables' as vars;
+@use '../../styles/mixins' as mix;
+
+.hero {
+  position: relative;
+  padding-top: calc(70px + vars.$spacing-2xl);
+  padding-bottom: vars.$spacing-3xl;
+  overflow: hidden;
+
+  @include mix.md {
+    padding-top: calc(70px + vars.$spacing-3xl);
+    padding-bottom: vars.$spacing-4xl;
+  }
+
+  &__container {
+    position: relative;
+    z-index: 1;
+  }
+
+  &__content {
+    @include mix.flex-col;
+  }
+
+  &__topMeta {
+    display: flex;
+    flex-direction: column;
+    gap: vars.$spacing-sm;
+    padding-bottom: vars.$spacing-lg;
+    border-bottom: 1px solid var(--color-border-subtle);
+    margin-bottom: vars.$spacing-2xl;
+
+    @include mix.md {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 14px;
+    border-radius: vars.$radius-full;
+    background-color: var(--color-bg-secondary);
+    border: 1px solid var(--color-border-subtle);
+    width: fit-content;
+  }
+
+  &__badgeDot {
+    width: 7px;
+    height: 7px;
+    border-radius: vars.$radius-full;
+    background-color: var(--color-status-ok);
+    animation: pulse 2s infinite;
+  }
+
+  &__badgeText {
+    font-family: vars.$font-mono;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-text-primary);
+  }
+
+  &__metaLocation {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-family: vars.$font-mono;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-text-tertiary);
+  }
+
+  &__metaSep {
+    opacity: 0.5;
+  }
+
+  &__headlineBlock {
+    margin-bottom: vars.$spacing-2xl;
+
+    @include mix.md {
+      margin-bottom: vars.$spacing-3xl;
+    }
+  }
+
+  &__kicker {
+    font-family: vars.$font-mono;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--color-text-tertiary);
+    margin-bottom: vars.$spacing-md;
+  }
+
+  &__title {
+    font-family: vars.$font-display;
+    font-size: 2.75rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 0.98;
+    text-transform: uppercase;
+    color: var(--color-text-primary);
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.24em;
+    row-gap: 0.06em;
+
+    @include mix.sm {
+      font-size: 4rem;
+    }
+
+    @include mix.md {
+      font-size: 5rem;
+    }
+
+    @include mix.xl {
+      font-size: 5.85rem;
+    }
+  }
+
+  &__wordMask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+  }
+
+  &__word,
+  &__highlight {
+    display: inline-block;
+    will-change: transform, opacity;
+  }
+
+  &__highlight {
+    color: var(--color-accent);
+    font-style: italic;
+    padding-right: 4px;
+  }
+
+  &__bottomSplit {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: vars.$spacing-2xl;
+    padding-top: vars.$spacing-2xl;
+    border-top: 1px solid var(--color-border-subtle);
+
+    @include mix.lg {
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: vars.$spacing-3xl;
+      align-items: center;
+    }
+  }
+
+  &__leftCol {
+    @include mix.flex-col;
+    gap: vars.$spacing-xl;
+  }
+
+  &__subtitle {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--color-text-secondary);
+    max-width: 600px;
+
+    strong {
+      color: var(--color-text-primary);
+      font-weight: 600;
+    }
+
+    @include mix.md {
+      font-size: 1.075rem;
+    }
+  }
+
+  &__socials {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  &__socialLink {
+    @include mix.flex-center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: vars.$radius-full;
+    background-color: var(--color-bg-tertiary);
+    border: 1px solid var(--color-border-subtle);
+    color: var(--color-text-primary);
+    font-family: vars.$font-mono;
+    font-size: 0.74rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    transition: background-color vars.$transition-fast, color vars.$transition-fast, transform vars.$transition-fast;
+
+    &:hover {
+      background-color: var(--color-badge-bg);
+      color: var(--color-badge-text);
+      transform: translateY(-2px);
+    }
+  }
+
+  &__rightCol {
+    @include mix.flex-col;
+    gap: vars.$spacing-lg;
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: vars.$spacing-sm;
+
+    @include mix.sm {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+  }
+
+  &__primaryBtn {
+    @include mix.flex-center;
+    gap: 8px;
+    padding: 14px 24px;
+    font-family: vars.$font-mono;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-cta-text);
+    background-color: var(--color-cta-bg);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: vars.$radius-full;
+    transition: background-color vars.$transition-fast, color vars.$transition-fast;
+
+    &:hover {
+      background-color: var(--color-badge-bg);
+      color: var(--color-badge-text);
+
+      .hero__arrowIcon {
+        transform: translateX(4px);
+      }
+    }
+  }
+
+  &__arrowIcon {
+    transition: transform vars.$transition-fast;
+  }
+
+  &__secondaryBtn {
+    @include mix.flex-center;
+    gap: 8px;
+    padding: 14px 22px;
+    font-family: vars.$font-mono;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-text-primary);
+    background-color: transparent;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: vars.$radius-full;
+    transition: background-color vars.$transition-fast, border-color vars.$transition-fast;
+
+    &:hover {
+      background-color: var(--color-bg-secondary);
+      border-color: var(--color-border-hover);
+    }
+  }
+
+  &__stats {
+    display: grid;
+    grid-template-columns: 1fr;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: vars.$radius-md;
+    background-color: var(--color-bg-secondary);
+    overflow: hidden;
+
+    @include mix.sm {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &__statCard {
+    @include mix.flex-col;
+    padding: vars.$spacing-md;
+    border-bottom: 1px solid var(--color-border-faint);
+    transition: background-color vars.$transition-fast;
+
+    &:hover {
+      background-color: var(--color-bg-solid);
+    }
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    @include mix.sm {
+      border-bottom: none;
+      border-right: 1px solid var(--color-border-faint);
+
+      &:last-child {
+        border-right: none;
+      }
+    }
+  }
+
+  &__statIndex {
+    font-family: vars.$font-mono;
+    font-size: 0.68rem;
+    color: var(--color-text-tertiary);
+    margin-bottom: 6px;
+  }
+
+  &__statNumber {
+    font-family: vars.$font-display;
+    font-size: 1.85rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--color-text-primary);
+    margin-bottom: 4px;
+  }
+
+  &__statLabel {
+    font-size: 0.78rem;
+    color: var(--color-text-secondary);
+    font-weight: 500;
+  }
+
+  &__scrollCueWrap {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: vars.$spacing-2xl;
+  }
+
+  &__scrollCue {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: vars.$radius-full;
+    border: 1px solid var(--color-border-subtle);
+    background-color: var(--color-bg-secondary);
+    color: var(--color-text-primary);
+    font-family: vars.$font-mono;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    transition: border-color vars.$transition-fast, background-color vars.$transition-fast;
+
+    &:hover {
+      border-color: var(--color-border-hover);
+      background-color: var(--color-bg-solid);
+    }
+  }
+
+  &__scrollCueIcon {
+    display: inline-flex;
+    align-items: center;
+    color: var(--color-accent);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}

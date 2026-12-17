@@ -1,0 +1,320 @@
+@use '../../styles/variables' as vars;
+@use '../../styles/mixins' as mix;
+
+.timeline {
+  padding: vars.$spacing-4xl 0;
+  position: relative;
+
+  &__toggleWrap {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: vars.$spacing-2xl;
+  }
+
+  &__toggle {
+    display: inline-flex;
+    flex-wrap: wrap;
+    padding: 4px;
+    background-color: var(--color-bg-secondary);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: vars.$radius-full;
+    gap: 4px;
+  }
+
+  &__toggleBtn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 8px 18px;
+    border-radius: vars.$radius-full;
+    font-family: vars.$font-mono;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-text-secondary);
+    overflow: hidden;
+    transition: color vars.$transition-fast;
+
+    &:hover {
+      color: var(--color-text-primary);
+    }
+
+    &--active {
+      color: var(--color-badge-text);
+
+      &:hover {
+        color: var(--color-badge-text);
+      }
+    }
+  }
+
+  &__toggleActiveBg {
+    position: absolute;
+    inset: 0;
+    border-radius: vars.$radius-full;
+    background-color: var(--color-badge-bg);
+    z-index: 0;
+  }
+
+  &__toggleInner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__wrapper {
+    position: relative;
+    padding-left: 26px;
+
+    @include mix.md {
+      padding-left: 36px;
+    }
+
+    @include mix.xs {
+      padding-left: 22px;
+    }
+  }
+
+  &__verticalLine {
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 8px;
+    width: 1.5px;
+    background-color: var(--color-border-subtle);
+    transform-origin: top center;
+
+    @include mix.md {
+      left: 12px;
+    }
+  }
+
+  &__scrollBead {
+    position: absolute;
+    left: 4px;
+    top: 0%;
+    width: 10px;
+    height: 10px;
+    border-radius: vars.$radius-full;
+    background-color: var(--color-accent);
+    border: 2px solid var(--color-bg-solid);
+    z-index: 2;
+    pointer-events: none;
+    will-change: top, transform, opacity;
+
+    @include mix.md {
+      left: 8px;
+    }
+
+    @include mix.reduced-motion {
+      display: none;
+    }
+  }
+
+  &__items {
+    @include mix.flex-col;
+    gap: vars.$spacing-xl;
+  }
+
+  &__item {
+    position: relative;
+  }
+
+  &__marker {
+    position: absolute;
+    top: 26px;
+    left: -26px;
+    @include mix.flex-center;
+    width: 17px;
+    height: 17px;
+    border-radius: vars.$radius-full;
+    background-color: var(--color-bg);
+    border: 1.5px solid var(--color-text-primary);
+
+    @include mix.md {
+      left: -32px;
+    }
+
+    @include mix.xs {
+      left: -22px;
+    }
+  }
+
+  &__markerDot {
+    position: relative;
+    z-index: 2;
+    width: 7px;
+    height: 7px;
+    border-radius: vars.$radius-full;
+    background-color: var(--color-text-primary);
+
+    &--accent {
+      background-color: var(--color-accent);
+    }
+  }
+
+  &__markerRing {
+    position: absolute;
+    inset: -5px;
+    border-radius: vars.$radius-full;
+    border: 1.5px solid var(--color-accent);
+    opacity: 0;
+    animation: marker-ripple 2.8s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+
+    @include mix.reduced-motion {
+      animation: none;
+      display: none;
+    }
+  }
+
+  &__card {
+    background-color: var(--color-bg-solid);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: vars.$radius-lg;
+    padding: vars.$spacing-xl;
+    @include mix.card-hover;
+
+    @include mix.xs {
+      padding: vars.$spacing-lg;
+    }
+  }
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: vars.$spacing-sm;
+    margin-bottom: vars.$spacing-md;
+    padding-bottom: vars.$spacing-md;
+    border-bottom: 1px solid var(--color-border-faint);
+
+    @include mix.sm {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+  }
+
+  &__headerLeft {
+    @include mix.flex-col;
+  }
+
+  &__role {
+    font-family: vars.$font-display;
+    font-size: 1.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--color-text-primary);
+    line-height: 1.05;
+  }
+
+  &__company {
+    font-family: vars.$font-mono;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-accent);
+    margin-top: 4px;
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  &__badgePeriod,
+  &__badgeLocation {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 12px;
+    border-radius: vars.$radius-full;
+    background-color: var(--color-bg-tertiary);
+    border: 1px solid var(--color-border-faint);
+    font-family: vars.$font-mono;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+  }
+
+  &__bullets {
+    @include mix.flex-col;
+    gap: 10px;
+    margin-bottom: vars.$spacing-lg;
+  }
+
+  &__bullet {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.925rem;
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+  }
+
+  &__bulletIcon {
+    color: var(--color-text-primary);
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+
+  &__certDesc {
+    font-size: 0.925rem;
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+    margin-bottom: vars.$spacing-lg;
+  }
+
+  &__scoreRow {
+    margin-top: vars.$spacing-xs;
+  }
+
+  &__scoreBadge {
+    display: inline-block;
+    padding: 4px 12px;
+    background-color: var(--color-badge-bg);
+    color: var(--color-badge-text);
+    font-family: vars.$font-mono;
+    font-size: 0.74rem;
+    font-weight: 700;
+    border-radius: vars.$radius-full;
+  }
+
+  &__techStack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: vars.$spacing-md;
+    border-top: 1px solid var(--color-border-faint);
+  }
+
+  &__techPill {
+    font-family: vars.$font-mono;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: vars.$radius-full;
+    background-color: var(--color-bg-tertiary);
+    border: 1px solid var(--color-border-faint);
+    color: var(--color-text-primary);
+  }
+}
+
+@keyframes marker-ripple {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.7;
+  }
+  75% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}

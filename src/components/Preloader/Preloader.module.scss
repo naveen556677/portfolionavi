@@ -1,0 +1,277 @@
+@use '../../styles/variables' as vars;
+@use '../../styles/mixins' as mix;
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: vars.$z-preloader;
+  @include mix.flex-center;
+  color: var(--color-text-on-contrast);
+  overflow: hidden;
+
+  &__curtainTop,
+  &__curtainBottom {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background-color: var(--color-bg-contrast);
+    will-change: transform;
+    z-index: 0;
+  }
+
+  &__curtainTop {
+    top: 0;
+    border-bottom: 1px solid var(--color-border-contrast);
+  }
+
+  &__curtainBottom {
+    bottom: 0;
+  }
+
+  &__content {
+    position: relative;
+    z-index: 2;
+    @include mix.flex-col;
+    align-items: flex-start;
+    width: 92%;
+    max-width: 520px;
+    padding: vars.$spacing-xl;
+    border-radius: vars.$radius-lg;
+    background-color: var(--color-bg-contrast-alt);
+    border: 1px solid var(--color-border-contrast);
+    box-shadow: var(--shadow-hover);
+  }
+
+  &__cornerTL,
+  &__cornerTR {
+    position: absolute;
+    top: 10px;
+    width: 8px;
+    height: 8px;
+    border-top: 1.5px solid var(--color-accent-contrast);
+  }
+
+  &__cornerTL {
+    left: 10px;
+    border-left: 1.5px solid var(--color-accent-contrast);
+  }
+
+  &__cornerTR {
+    right: 10px;
+    border-right: 1.5px solid var(--color-accent-contrast);
+  }
+
+  &__topBar {
+    @include mix.flex-between;
+    width: 100%;
+    margin-bottom: vars.$spacing-lg;
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px;
+    border-radius: vars.$radius-full;
+    background-color: var(--color-badge-bg);
+    color: var(--color-badge-text);
+  }
+
+  &__badgeDot {
+    width: 6px;
+    height: 6px;
+    border-radius: vars.$radius-full;
+    background-color: var(--color-accent-contrast);
+    animation: glow-pulse 1.5s infinite;
+  }
+
+  &__monogram {
+    font-family: vars.$font-mono;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  &__tag {
+    font-family: vars.$font-mono;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--color-text-muted-on-contrast);
+  }
+
+  &__petStage {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: vars.$spacing-sm;
+    width: 100%;
+    padding: vars.$spacing-md;
+    margin-bottom: vars.$spacing-lg;
+    border-radius: vars.$radius-md;
+    background-color: var(--color-bg-contrast);
+    border: 1px solid var(--color-border-contrast);
+  }
+
+  &__petCard {
+    @include mix.flex-col;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 6px;
+    border-radius: vars.$radius-sm;
+    border: 1px solid transparent;
+    transition: border-color vars.$transition-fast, background-color vars.$transition-fast;
+
+    &--active {
+      border-color: var(--color-border-contrast);
+      background-color: var(--color-accent-subtle);
+    }
+  }
+
+  &__petSvg {
+    width: 48px;
+    height: 48px;
+    display: block;
+    overflow: visible;
+  }
+
+  &__svgBody {
+    fill: var(--color-bg-solid);
+    stroke: var(--color-text-primary);
+    stroke-width: 2.2;
+    stroke-linejoin: round;
+  }
+
+  &__svgScreen {
+    fill: var(--color-bg-contrast);
+    stroke: var(--color-border-contrast);
+    stroke-width: 1.5;
+  }
+
+  &__svgAccent {
+    fill: var(--color-accent-contrast);
+  }
+
+  &__svgEye {
+    fill: var(--color-accent-contrast);
+  }
+
+  &__svgStroke {
+    stroke: var(--color-text-on-contrast);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+  }
+
+  &__svgLimb {
+    fill: var(--color-text-on-contrast);
+  }
+
+  &__svgTail {
+    fill: none;
+    stroke: var(--color-text-on-contrast);
+    stroke-width: 3;
+    stroke-linecap: round;
+    transform-origin: 15px 47px;
+    animation: splash-tail 1.4s ease-in-out infinite;
+  }
+
+  &__orbitRing {
+    fill: none;
+    stroke: var(--color-accent-contrast);
+    stroke-width: 1.8;
+    stroke-dasharray: 5 4;
+  }
+
+  &__orbitSpin {
+    transform-origin: 32px 32px;
+    animation: spin-slow 6s linear infinite;
+  }
+
+  &__petLabel {
+    font-family: vars.$font-mono;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-text-muted-on-contrast);
+    white-space: nowrap;
+  }
+
+  &__sparkBurst {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    color: var(--color-accent-contrast);
+  }
+
+  &__name {
+    font-family: vars.$font-display;
+    font-size: 2.65rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 0.96;
+    text-transform: uppercase;
+    color: var(--color-text-on-contrast);
+    margin-bottom: vars.$spacing-xs;
+
+    @include mix.md {
+      font-size: 3.5rem;
+    }
+  }
+
+  &__role {
+    font-family: vars.$font-mono;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-muted-on-contrast);
+    margin-bottom: vars.$spacing-lg;
+  }
+
+  &__barTrack {
+    position: relative;
+    width: 100%;
+    height: 3px;
+    border-radius: vars.$radius-full;
+    background-color: var(--color-border-contrast);
+    overflow: hidden;
+    margin-bottom: vars.$spacing-sm;
+  }
+
+  &__barFill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    background-color: var(--color-accent-contrast);
+    transform-origin: left center;
+  }
+
+  &__status {
+    @include mix.flex-between;
+    gap: vars.$spacing-sm;
+    width: 100%;
+    font-size: 0.72rem;
+    font-family: vars.$font-mono;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-text-muted-on-contrast);
+  }
+
+  &__percent {
+    font-weight: 700;
+    color: var(--color-accent-contrast);
+  }
+}
+
+@keyframes splash-tail {
+  0%, 100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}

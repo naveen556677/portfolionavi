@@ -1,0 +1,43 @@
+// Design Tokens & Global Variables
+// Font families are bound dynamically to CSS variables set via [data-font] on <html>
+
+$font-display: var(--font-active-display, var(--font-inter)), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+$font-sans: var(--font-active-sans, var(--font-inter)), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+$font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+// Breakpoints (sm 640, md 768, lg 1024, xl 1280)
+$breakpoint-sm: 640px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 1024px;
+$breakpoint-xl: 1280px;
+
+// Spacing
+$spacing-xs: 0.25rem;  // 4px
+$spacing-sm: 0.5rem;   // 8px
+$spacing-md: 1rem;     // 16px
+$spacing-lg: 1.5rem;   // 24px
+$spacing-xl: 2rem;     // 32px
+$spacing-2xl: 3rem;    // 48px
+$spacing-3xl: 4.5rem;  // 72px
+$spacing-4xl: 6rem;    // 96px
+
+// Border Radii
+$radius-sm: 0.375rem;  // 6px
+$radius-md: 0.75rem;   // 12px
+$radius-lg: 1rem;      // 16px
+$radius-xl: 1.5rem;    // 24px
+$radius-full: 9999px;
+
+// Z-Index Layers
+$z-cursor: 999;
+$z-preloader: 500;
+$z-modal: 220;
+$z-settings: 100;
+$z-navbar: 50;
+$z-floating: 40;
+$z-base: 1;
+
+// Transition Timing
+$transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+$transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+$transition-smooth: 400ms cubic-bezier(0.16, 1, 0.3, 1);

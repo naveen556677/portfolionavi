@@ -1,0 +1,560 @@
+@use '../../styles/variables' as vars;
+@use '../../styles/mixins' as mix;
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: vars.$z-navbar;
+  padding: 0;
+  transition: padding 320ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  &--scrolled {
+    padding: 10px 12px 0 12px;
+
+    @include mix.md {
+      padding: 12px 24px 0 24px;
+    }
+
+    .navbar__frame {
+      max-width: 1260px;
+      margin: 0 auto;
+      border-radius: vars.$radius-full;
+      @include mix.glass(18px);
+      border: 1px solid var(--color-border-subtle);
+      box-shadow: var(--shadow-hover);
+      height: 62px;
+    }
+  }
+
+  &__frame {
+    position: relative;
+    width: 100%;
+    height: 70px;
+    border-bottom: 1px solid var(--color-border-faint);
+    background-color: var(--color-bg);
+    transition:
+      max-width 320ms cubic-bezier(0.16, 1, 0.3, 1),
+      height 280ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-radius 320ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color vars.$transition-base,
+      border-color vars.$transition-base,
+      box-shadow vars.$transition-base;
+  }
+
+  &__container {
+    @include mix.flex-between;
+    height: 100%;
+    gap: vars.$spacing-md;
+  }
+
+  &__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-text-primary);
+    flex-shrink: 0;
+    transition: transform vars.$transition-fast;
+
+    &:hover {
+      transform: translateY(-1px);
+    }
+  }
+
+  &__statusDot {
+    width: 7px;
+    height: 7px;
+    border-radius: vars.$radius-full;
+    background-color: var(--color-accent);
+    animation: glow-pulse 2s infinite;
+    flex-shrink: 0;
+  }
+
+  &__logoText {
+    font-family: vars.$font-display;
+    font-size: 1.55rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    text-transform: uppercase;
+
+    @include mix.sm {
+      font-size: 1.7rem;
+    }
+  }
+
+  &__logoBadge {
+    font-family: vars.$font-mono;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 2px 7px;
+    border-radius: vars.$radius-full;
+    border: 1px solid var(--color-border-subtle);
+    color: var(--color-text-primary);
+  }
+
+  &__nav {
+    display: none;
+
+    @include mix.lg {
+      display: block;
+    }
+  }
+
+  &__navTrack {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border-radius: vars.$radius-full;
+    background-color: var(--color-bg-secondary);
+    border: 1px solid var(--color-border-faint);
+  }
+
+  &__item {
+    display: flex;
+  }
+
+  &__link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 13px;
+    border-radius: vars.$radius-full;
+    font-family: vars.$font-mono;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-secondary);
+    transition: color vars.$transition-fast;
+
+    &:hover {
+      color: var(--color-text-primary);
+    }
+
+    &--active {
+      color: var(--color-badge-text);
+
+      &:hover {
+        color: var(--color-badge-text);
+      }
+    }
+  }
+
+  &__activePill {
+    position: absolute;
+    inset: 0;
+    border-radius: vars.$radius-full;
+    background-color: var(--color-badge-bg);
+    z-index: 0;
+  }
+
+  &__linkLabel {
+    position: relative;
+    z-index: 1;
+  }
+
+  &__cvDesktop {
+    display: none;
+
+    @include mix.sm {
+      display: block;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: vars.$spacing-sm;
+  }
+
+  &__cta {
+    display: none;
+
+    @include mix.sm {
+      @include mix.flex-center;
+      gap: 6px;
+      padding: 8px 16px;
+      font-family: vars.$font-mono;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-cta-text);
+      background-color: var(--color-cta-bg);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: vars.$radius-full;
+      transition: background-color vars.$transition-fast, color vars.$transition-fast;
+
+      &:hover {
+        background-color: var(--color-badge-bg);
+        color: var(--color-badge-text);
+      }
+    }
+  }
+
+  &__ctaIcon {
+    transition: transform vars.$transition-fast;
+
+    .navbar__cta:hover & {
+      transform: translate(2px, -2px);
+    }
+  }
+
+  &__hamburger {
+    @include mix.flex-center;
+    width: 38px;
+    height: 38px;
+    border-radius: vars.$radius-full;
+    background-color: var(--color-bg-tertiary);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border-subtle);
+    transition: border-color vars.$transition-fast, background-color vars.$transition-fast;
+
+    &:hover {
+      border-color: var(--color-border-hover);
+      background-color: var(--color-bg-solid);
+    }
+
+    &--open {
+      background-color: var(--color-badge-bg);
+      color: var(--color-badge-text);
+      border-color: var(--color-badge-bg);
+
+      .navbar__barTop {
+        transform: translateY(3.5px) rotate(45deg);
+      }
+
+      .navbar__barBottom {
+        transform: translateY(-3.5px) rotate(-45deg);
+        width: 16px;
+      }
+    }
+  }
+
+  &__bars {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+    width: 16px;
+  }
+
+  &__barTop,
+  &__barBottom {
+    display: block;
+    height: 1.75px;
+    border-radius: vars.$radius-full;
+    background-color: currentColor;
+    transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), width 200ms ease;
+  }
+
+  &__barTop {
+    width: 16px;
+  }
+
+  &__barBottom {
+    width: 11px;
+  }
+
+  // Slide-in Side Drawer
+  &__mobileDrawer {
+    position: fixed;
+    inset: 0;
+    z-index: vars.$z-modal;
+    pointer-events: auto;
+  }
+
+  &__mobileBackdrop {
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-backdrop);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+
+  &__mobileContent {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 90%;
+    max-width: 390px;
+    background-color: var(--color-bg-solid);
+    color: var(--color-text-primary);
+    border-left: 1px solid var(--color-border-subtle);
+    padding: vars.$spacing-xl;
+    overflow-y: auto;
+    @include mix.flex-col;
+
+    @include mix.xs {
+      width: 100%;
+      max-width: 100vw;
+      padding: vars.$spacing-lg;
+    }
+  }
+
+  &__mobileHeader {
+    @include mix.flex-between;
+    margin-bottom: vars.$spacing-lg;
+    padding-bottom: vars.$spacing-md;
+    border-bottom: 1px solid var(--color-border-subtle);
+  }
+
+  &__mobileHeaderLeft {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__mobileTitle {
+    font-family: vars.$font-mono;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--color-text-tertiary);
+  }
+
+  &__mobileClose {
+    @include mix.flex-center;
+    width: 36px;
+    height: 36px;
+    border-radius: vars.$radius-full;
+    border: 1px solid var(--color-border-subtle);
+    color: var(--color-text-primary);
+    transition: border-color vars.$transition-fast, transform vars.$transition-fast;
+
+    &:hover {
+      border-color: var(--color-border-hover);
+      transform: rotate(90deg);
+    }
+  }
+
+  &__mobileLinks {
+    @include mix.flex-col;
+    gap: 4px;
+    margin-bottom: auto;
+  }
+
+  &__mobileItem {
+    position: relative;
+  }
+
+  &__mobileLink {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: vars.$spacing-md;
+    padding: 11px 14px;
+    border-radius: vars.$radius-md;
+    border: 1px solid transparent;
+    color: var(--color-text-primary);
+    transition:
+      background-color vars.$transition-fast,
+      border-color vars.$transition-fast,
+      transform vars.$transition-fast;
+
+    &:hover {
+      background-color: var(--color-bg-secondary);
+      border-color: var(--color-border-faint);
+      transform: translateX(4px);
+
+      .navbar__drawerArrow {
+        opacity: 1;
+        transform: translate(2px, -2px);
+      }
+    }
+
+    &--active {
+      background-color: var(--color-bg-secondary);
+      border-color: var(--color-border-subtle);
+
+      .navbar__mobileIndex {
+        color: var(--color-accent);
+      }
+    }
+  }
+
+  &__drawerActiveBar {
+    position: absolute;
+    left: 0;
+    top: 10px;
+    bottom: 10px;
+    width: 3px;
+    border-radius: vars.$radius-full;
+    background-color: var(--color-accent);
+  }
+
+  &__mobileIndex {
+    font-family: vars.$font-mono;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--color-text-tertiary);
+    flex-shrink: 0;
+  }
+
+  &__drawerLinkText {
+    @include mix.flex-col;
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__drawerName {
+    font-family: vars.$font-display;
+    font-size: 1.5rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 1.05;
+  }
+
+  &__drawerSub {
+    font-family: vars.$font-mono;
+    font-size: 0.66rem;
+    color: var(--color-text-tertiary);
+    letter-spacing: 0.04em;
+  }
+
+  &__drawerArrow {
+    opacity: 0.4;
+    color: var(--color-accent);
+    transition: opacity vars.$transition-fast, transform vars.$transition-fast;
+  }
+
+  &__mobileFooter {
+    @include mix.flex-col;
+    gap: vars.$spacing-sm;
+    padding-top: vars.$spacing-md;
+    margin-top: vars.$spacing-lg;
+    border-top: 1px solid var(--color-border-subtle);
+  }
+
+  &__mobileCta {
+    @include mix.flex-center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px 16px;
+    font-family: vars.$font-mono;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-badge-text);
+    background-color: var(--color-badge-bg);
+    border-radius: vars.$radius-full;
+  }
+
+  &__drawerSocials {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: vars.$spacing-sm;
+    margin-top: 4px;
+  }
+
+  &__drawerSocialLink {
+    @include mix.flex-center;
+    gap: 6px;
+    padding: 8px;
+    border-radius: vars.$radius-md;
+    border: 1px solid var(--color-border-faint);
+    background-color: var(--color-bg-secondary);
+    font-family: vars.$font-mono;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    transition: border-color vars.$transition-fast;
+
+    &:hover {
+      border-color: var(--color-border-hover);
+    }
+  }
+}
+
+// Desktop Floating Section Side-Rail (>=1280px)
+.sideRail {
+  display: none;
+
+  @include mix.xl {
+    display: flex;
+    position: fixed;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: vars.$z-floating;
+  }
+
+  &__track {
+    @include mix.flex-col;
+    align-items: flex-end;
+    gap: 11px;
+    padding: 9px 6px;
+    border-radius: vars.$radius-full;
+    background-color: var(--color-bg-glass);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--color-border-faint);
+  }
+
+  &__item {
+    position: relative;
+    @include mix.flex-center;
+    gap: 8px;
+    padding: 2px;
+
+    &:hover .sideRail__tooltip {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+
+    &--active .sideRail__node {
+      background-color: var(--color-accent);
+      transform: scale(1.25);
+    }
+  }
+
+  &__tooltip {
+    position: absolute;
+    right: calc(100% + 12px);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: vars.$radius-full;
+    background-color: var(--color-badge-bg);
+    color: var(--color-badge-text);
+    font-family: vars.$font-mono;
+    font-size: 0.64rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(8px);
+    pointer-events: none;
+    transition: opacity 180ms ease, transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: var(--shadow-hover);
+  }
+
+  &__idx {
+    opacity: 0.65;
+  }
+
+  &__node {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    border-radius: vars.$radius-full;
+    background-color: var(--color-border-subtle);
+    transition: background-color vars.$transition-fast, transform vars.$transition-fast;
+  }
+
+  &__activeRing {
+    position: absolute;
+    inset: -4px;
+    border-radius: vars.$radius-full;
+    border: 1.5px solid var(--color-accent);
+  }
+}

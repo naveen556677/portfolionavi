@@ -1,0 +1,124 @@
+@use '../../styles/variables' as vars;
+@use '../../styles/mixins' as mix;
+
+.marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: vars.$spacing-md 0;
+  border-top: 1px solid var(--color-border-subtle);
+  border-bottom: 1px solid var(--color-border-subtle);
+  background-color: var(--color-bg-contrast);
+  color: var(--color-text-on-contrast);
+
+  &__fadeLeft,
+  &__fadeRight {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 60px;
+    z-index: 2;
+    pointer-events: none;
+
+    @include mix.md {
+      width: 120px;
+    }
+  }
+
+  &__fadeLeft {
+    left: 0;
+    background: linear-gradient(to right, var(--color-bg-contrast), transparent);
+  }
+
+  &__fadeRight {
+    right: 0;
+    background: linear-gradient(to left, var(--color-bg-contrast), transparent);
+  }
+
+  &__track {
+    display: flex;
+    width: max-content;
+    user-select: none;
+  }
+
+  &__group {
+    display: flex;
+    align-items: center;
+    gap: vars.$spacing-lg;
+    padding-right: vars.$spacing-lg;
+    flex-shrink: 0;
+    will-change: transform;
+
+    @include mix.reduced-motion {
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+
+      &[aria-hidden='true'] {
+        display: none;
+      }
+    }
+  }
+
+  &__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px;
+    border: 1px solid var(--color-border-contrast);
+    border-radius: vars.$radius-full;
+    transition: border-color vars.$transition-fast, background-color vars.$transition-fast;
+
+    &:hover {
+      border-color: var(--color-accent);
+    }
+  }
+
+  &__dot {
+    width: 5px;
+    height: 5px;
+    border-radius: vars.$radius-full;
+    background-color: var(--color-accent);
+  }
+
+  &__text {
+    font-family: vars.$font-mono;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  &__trackSerif {
+    display: flex;
+    width: max-content;
+    user-select: none;
+    margin-top: vars.$spacing-sm;
+    padding-top: vars.$spacing-xs;
+    border-top: 1px solid var(--color-border-contrast);
+  }
+
+  &__serifItem {
+    display: inline-flex;
+    align-items: center;
+    gap: vars.$spacing-md;
+  }
+
+  &__serifSep {
+    font-family: vars.$font-mono;
+    font-size: 0.78rem;
+    color: var(--color-accent-contrast);
+    opacity: 0.85;
+  }
+
+  &__serifText {
+    font-family: var(--font-playfair), serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--color-text-muted-on-contrast);
+    white-space: nowrap;
+  }
+}
