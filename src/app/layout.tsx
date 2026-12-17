@@ -90,7 +90,7 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const PRE_HYDRATION_SCRIPT = `(function(){try{var t=['amber','paper','sage','cobalt','espresso'];var f=['inter','space-grotesk','playfair','jetbrains-mono'];var st=localStorage.getItem('naveen-portfolio-theme');var sf=localStorage.getItem('naveen-portfolio-font');var r=document.documentElement;r.setAttribute('data-theme',t.indexOf(st)!==-1?st:'amber');r.setAttribute('data-font',f.indexOf(sf)!==-1?sf:'space-grotesk');}catch(e){}})();`;
+const PRE_HYDRATION_SCRIPT = `(function(){try{var t=['amber','paper','sage','cobalt','espresso'];var f=['inter','space-grotesk','playfair','jetbrains-mono'];var st=localStorage.getItem('naveen-portfolio-theme');var sf=localStorage.getItem('naveen-portfolio-font');var r=document.documentElement;r.setAttribute('data-theme',t.indexOf(st)!==-1?st:'paper');r.setAttribute('data-font',f.indexOf(sf)!==-1?sf:'jetbrains-mono');}catch(e){}})();`;
 
 export default function RootLayout({
   children,
@@ -100,8 +100,8 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme="amber"
-      data-font="space-grotesk"
+      data-theme="paper"
+      data-font="jetbrains-mono"
       className={`${inter.variable} ${spaceGrotesk.variable} ${playfair.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >

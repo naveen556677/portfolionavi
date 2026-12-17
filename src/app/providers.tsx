@@ -50,8 +50,8 @@ interface SettingsContextType {
 }
 
 const SettingsContext = createContext<SettingsContextType>({
-  theme: 'amber',
-  font: 'space-grotesk',
+  theme: 'paper',
+  font: 'jetbrains-mono',
   pet: 'codex',
   mounted: false,
   setTheme: () => {},
@@ -75,8 +75,8 @@ function isValidPet(value: string | null): value is PetId {
 }
 
 export function Providers({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<ThemeId>('amber');
-  const [font, setFontState] = useState<FontId>('space-grotesk');
+  const [theme, setThemeState] = useState<ThemeId>('paper');
+  const [font, setFontState] = useState<FontId>('jetbrains-mono');
   const [pet, setPetState] = useState<PetId>('codex');
   const [mounted, setMounted] = useState(false);
   const lenisRef = useRef<Lenis | null>(null);
@@ -140,8 +140,8 @@ export function Providers({ children }: { children: React.ReactNode }) {
     const savedFont = localStorage.getItem(FONT_STORAGE_KEY);
     const savedPet = localStorage.getItem(PET_STORAGE_KEY);
 
-    const initialTheme: ThemeId = isValidTheme(savedTheme) ? savedTheme : 'amber';
-    const initialFont: FontId = isValidFont(savedFont) ? savedFont : 'space-grotesk';
+    const initialTheme: ThemeId = isValidTheme(savedTheme) ? savedTheme : 'paper';
+    const initialFont: FontId = isValidFont(savedFont) ? savedFont : 'jetbrains-mono';
     const initialPet: PetId = isValidPet(savedPet) ? savedPet : 'codex';
 
     setThemeState(initialTheme);

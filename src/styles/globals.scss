@@ -4,7 +4,6 @@
 @use 'themes';
 
 // Active Font Presets driven by [data-font] on <html>
-:root,
 [data-font='inter'] {
   --font-active-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-active-display: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -20,6 +19,7 @@
   --font-active-display: var(--font-playfair), Georgia, serif;
 }
 
+:root,
 [data-font='jetbrains-mono'] {
   --font-active-sans: var(--font-jetbrains-mono), ui-monospace, monospace;
   --font-active-display: var(--font-jetbrains-mono), ui-monospace, monospace;

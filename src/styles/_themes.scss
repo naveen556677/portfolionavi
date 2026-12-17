@@ -14,7 +14,6 @@
   --swatch-espresso-b: #D99B66;
 }
 
-:root,
 [data-theme='amber'] {
   --color-bg: #E98A33;
   --color-bg-secondary: rgba(255, 255, 255, 0.68);
@@ -55,6 +54,7 @@
   --shadow-hover: 0 12px 28px -10px rgba(14, 14, 14, 0.16);
 }
 
+:root,
 [data-theme='paper'] {
   --color-bg: #F4EFE6;
   --color-bg-secondary: #EBE3D5;
