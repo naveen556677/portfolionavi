@@ -4,6 +4,7 @@
 .preloader {
   position: fixed;
   inset: 0;
+  height: 100dvh;
   z-index: vars.$z-preloader;
   @include mix.flex-center;
   color: var(--color-text-on-contrast);
@@ -34,9 +35,9 @@
     z-index: 2;
     @include mix.flex-col;
     align-items: flex-start;
-    width: 92%;
+    width: min(92vw, 520px);
     max-width: 520px;
-    padding: vars.$spacing-xl;
+    padding: clamp(1rem, 4.5vw, 2rem);
     border-radius: vars.$radius-lg;
     background-color: var(--color-bg-contrast-alt);
     border: 1px solid var(--color-border-contrast);
@@ -64,8 +65,10 @@
 
   &__topBar {
     @include mix.flex-between;
+    flex-wrap: wrap;
+    gap: 8px;
     width: 100%;
-    margin-bottom: vars.$spacing-lg;
+    margin-bottom: clamp(0.75rem, 3vw, 1.5rem);
   }
 
   &__badge {
@@ -105,11 +108,11 @@
   &__petStage {
     position: relative;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: vars.$spacing-sm;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(4px, 2vw, 12px);
     width: 100%;
-    padding: vars.$spacing-md;
-    margin-bottom: vars.$spacing-lg;
+    padding: clamp(0.5rem, 2.5vw, 1rem);
+    margin-bottom: clamp(0.75rem, 3vw, 1.5rem);
     border-radius: vars.$radius-md;
     background-color: var(--color-bg-contrast);
     border: 1px solid var(--color-border-contrast);
@@ -118,8 +121,9 @@
   &__petCard {
     @include mix.flex-col;
     align-items: center;
+    min-width: 0;
     gap: 6px;
-    padding: 10px 6px;
+    padding: clamp(6px, 2vw, 10px) 4px;
     border-radius: vars.$radius-sm;
     border: 1px solid transparent;
     transition: border-color vars.$transition-fast, background-color vars.$transition-fast;
@@ -131,8 +135,8 @@
   }
 
   &__petSvg {
-    width: 48px;
-    height: 48px;
+    width: clamp(36px, 10vw, 48px);
+    height: clamp(36px, 10vw, 48px);
     display: block;
     overflow: visible;
   }
@@ -191,12 +195,14 @@
 
   &__petLabel {
     font-family: vars.$font-mono;
-    font-size: 0.62rem;
+    font-size: clamp(0.52rem, 2vw, 0.62rem);
     font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--color-text-muted-on-contrast);
-    white-space: nowrap;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.2;
   }
 
   &__sparkBurst {
@@ -208,17 +214,15 @@
 
   &__name {
     font-family: vars.$font-display;
-    font-size: 2.65rem;
+    font-size: clamp(1.5rem, 6.8vw, 3.5rem);
     font-weight: 800;
     letter-spacing: -0.02em;
-    line-height: 0.96;
+    line-height: 1;
     text-transform: uppercase;
     color: var(--color-text-on-contrast);
+    max-width: 100%;
+    overflow-wrap: anywhere;
     margin-bottom: vars.$spacing-xs;
-
-    @include mix.md {
-      font-size: 3.5rem;
-    }
   }
 
   &__role {

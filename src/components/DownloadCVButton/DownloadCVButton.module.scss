@@ -4,6 +4,7 @@
 .downloadBtn {
   @include mix.flex-center;
   gap: 8px;
+  min-height: 44px;
   border-radius: vars.$radius-full;
   font-family: vars.$font-mono;
   font-weight: 600;
@@ -46,7 +47,8 @@
   }
 
   &--compact {
-    padding: 7px 14px;
+    min-height: 44px;
+    padding: 8px 14px;
     font-size: 0.72rem;
     background-color: var(--color-bg-tertiary);
     color: var(--color-text-primary);
@@ -60,6 +62,7 @@
   }
 
   &--contrast {
+    min-height: 44px;
     padding: 8px 16px;
     font-size: 0.72rem;
     background-color: var(--color-text-on-contrast);

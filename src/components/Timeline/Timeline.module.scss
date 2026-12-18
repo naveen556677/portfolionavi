@@ -2,7 +2,7 @@
 @use '../../styles/mixins' as mix;
 
 .timeline {
-  padding: vars.$spacing-4xl 0;
+  padding: clamp(2.75rem, 6vw, 5.5rem) 0;
   position: relative;
 
   &__toggleWrap {
@@ -25,6 +25,7 @@
     position: relative;
     display: flex;
     align-items: center;
+    min-height: 44px;
     padding: 8px 18px;
     border-radius: vars.$radius-full;
     font-family: vars.$font-mono;
@@ -164,6 +165,11 @@
     opacity: 0;
     animation: marker-ripple 2.8s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
 
+    @media (max-width: 767px) {
+      animation: none;
+      display: none;
+    }
+
     @include mix.reduced-motion {
       animation: none;
       display: none;
@@ -174,12 +180,8 @@
     background-color: var(--color-bg-solid);
     border: 1px solid var(--color-border-subtle);
     border-radius: vars.$radius-lg;
-    padding: vars.$spacing-xl;
+    padding: clamp(1rem, 3.5vw, 2rem);
     @include mix.card-hover;
-
-    @include mix.xs {
-      padding: vars.$spacing-lg;
-    }
   }
 
   &__header {
@@ -203,11 +205,11 @@
 
   &__role {
     font-family: vars.$font-display;
-    font-size: 1.75rem;
+    font-size: clamp(1.25rem, 3.5vw, 1.75rem);
     font-weight: 800;
     text-transform: uppercase;
     color: var(--color-text-primary);
-    line-height: 1.05;
+    line-height: 1.08;
   }
 
   &__company {

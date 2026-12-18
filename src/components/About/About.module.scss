@@ -2,16 +2,17 @@
 @use '../../styles/mixins' as mix;
 
 .about {
-  padding: vars.$spacing-4xl 0;
+  padding: clamp(2.75rem, 6vw, 5.5rem) 0;
   position: relative;
+  overflow-x: clip;
 
   &__grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: vars.$spacing-lg;
 
     @include mix.lg {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       align-items: stretch;
     }
   }
@@ -20,32 +21,18 @@
     background-color: var(--color-bg-solid);
     border: 1px solid var(--color-border-subtle);
     border-radius: vars.$radius-lg;
-    padding: vars.$spacing-xl;
+    padding: clamp(1rem, 3.5vw, 2rem);
+    min-width: 0;
     @include mix.flex-col;
-
-    @include mix.md {
-      padding: vars.$spacing-2xl;
-    }
-
-    @include mix.xs {
-      padding: vars.$spacing-lg;
-    }
   }
 
   &__skillsCard {
     background-color: var(--color-bg-secondary);
     border: 1px solid var(--color-border-subtle);
     border-radius: vars.$radius-lg;
-    padding: vars.$spacing-xl;
+    padding: clamp(1rem, 3.5vw, 2rem);
+    min-width: 0;
     @include mix.flex-col;
-
-    @include mix.md {
-      padding: vars.$spacing-2xl;
-    }
-
-    @include mix.xs {
-      padding: vars.$spacing-lg;
-    }
   }
 
   &__bioHeader {
@@ -86,11 +73,11 @@
 
   &__bioName {
     font-family: vars.$font-display;
-    font-size: 1.85rem;
+    font-size: clamp(1.35rem, 3.5vw, 1.85rem);
     font-weight: 800;
     text-transform: uppercase;
     color: var(--color-text-primary);
-    line-height: 1;
+    line-height: 1.05;
   }
 
   &__bioRole {
@@ -222,7 +209,7 @@
 
   &__skillsTitle {
     font-family: vars.$font-display;
-    font-size: 1.85rem;
+    font-size: clamp(1.35rem, 3.5vw, 1.85rem);
     font-weight: 800;
     text-transform: uppercase;
     color: var(--color-text-primary);
@@ -246,7 +233,8 @@
     position: relative;
     display: inline-flex;
     align-items: center;
-    padding: 6px 14px;
+    min-height: 44px;
+    padding: 8px 14px;
     border-radius: vars.$radius-full;
     background-color: var(--color-bg-tertiary);
     border: 1px solid var(--color-border-subtle);
@@ -405,16 +393,18 @@
 
   &__visualGrid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0;
     will-change: transform;
 
     @include mix.lg {
-      grid-template-columns: 1fr 1.2fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
     }
   }
 
   &__studioPane {
+    position: relative;
+    overflow: hidden;
     border-bottom: 1px solid var(--color-border-faint);
     filter: grayscale(40%);
     transition: filter 420ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -427,6 +417,12 @@
     &:hover {
       filter: grayscale(0%);
     }
+  }
+
+  &__visualPhoto {
+    object-fit: cover;
+    opacity: 0.14;
+    pointer-events: none;
   }
 
   &__topologyPane {

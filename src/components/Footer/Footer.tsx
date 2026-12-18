@@ -90,10 +90,9 @@ export function Footer() {
 
   const navLinks = [
     { name: 'Home', href: '#home' },
-    { name: 'Capabilities', href: '#strengths' },
+    { name: 'Projects', href: '#projects' },
+    { name: 'Skills', href: '#skills' },
     { name: 'About', href: '#about' },
-    { name: 'Works', href: '#projects' },
-    { name: 'Experience', href: '#experience' },
     { name: 'Contact', href: '#contact' },
   ];
 
@@ -145,7 +144,7 @@ export function Footer() {
 
           {/* Navigation Links */}
           <div className={styles.footer__linksCol}>
-            <h4 className={styles.footer__colTitle}>[ NAVIGATION ]</h4>
+            <h3 className={styles.footer__colTitle}>[ NAVIGATION ]</h3>
             <ul className={styles.footer__navLinks}>
               {navLinks.map((link) => (
                 <li key={link.name}>
@@ -159,7 +158,7 @@ export function Footer() {
 
           {/* Socials & Connect */}
           <div className={styles.footer__socialCol}>
-            <h4 className={styles.footer__colTitle}>[ CONNECT ]</h4>
+            <h3 className={styles.footer__colTitle}>[ CONNECT ]</h3>
             <div className={styles.footer__socialIcons}>
               <a
                 href={resumeData.contact.github}

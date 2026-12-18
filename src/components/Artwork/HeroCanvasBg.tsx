@@ -24,6 +24,7 @@ export function HeroCanvasBg() {
     if (!ctx) return;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isStatic = prefersReducedMotion || window.innerWidth < 768;
     let animId = 0;
     let width = 0;
     let height = 0;
@@ -46,7 +47,7 @@ export function HeroCanvasBg() {
 
     const observer = new MutationObserver(() => {
       readThemeColors();
-      if (prefersReducedMotion) drawFrame();
+      if (isStatic) drawFrame();
     });
     observer.observe(document.documentElement, {
       attributes: true,
@@ -198,17 +199,22 @@ export function HeroCanvasBg() {
     };
 
     resize();
-    if (prefersReducedMotion) drawFrame();
+    if (isStatic) drawFrame();
     else tick();
 
-    window.addEventListener('resize', resize);
+    const handleResize = () => {
+      resize();
+      if (isStatic) drawFrame();
+    };
+
+    window.addEventListener('resize', handleResize);
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
     document.addEventListener('mouseleave', handleMouseLeave);
 
     return () => {
       cancelAnimationFrame(animId);
       observer.disconnect();
-      window.removeEventListener('resize', resize);
+      window.removeEventListener('resize', handleResize);
       window.removeEventListener('mousemove', handleMouseMove);
       document.removeEventListener('mouseleave', handleMouseLeave);
     };

@@ -61,20 +61,12 @@
     column-gap: 0.24em;
     row-gap: 0.08em;
     font-family: vars.$font-display;
-    font-size: 2.75rem;
+    font-size: clamp(1.85rem, 5.2vw, 4.25rem);
     font-weight: 800;
-    line-height: 0.96;
+    line-height: 0.98;
     letter-spacing: -0.015em;
     text-transform: uppercase;
     color: var(--color-text-primary);
-
-    @include mix.sm {
-      font-size: 3.5rem;
-    }
-
-    @include mix.md {
-      font-size: 4.25rem;
-    }
   }
 
   &__wordMask {

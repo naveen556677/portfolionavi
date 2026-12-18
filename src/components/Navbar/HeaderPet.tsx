@@ -34,7 +34,7 @@ export function HeaderPet({ isScrolled }: HeaderPetProps) {
   const [facing, setFacing] = useState<'left' | 'right'>('right');
   const [edge, setEdge] = useState<EdgeSide>('logo');
   const [quip, setQuip] = useState<string>('Coding by Naveen~');
-  const [showQuip, setShowQuip] = useState<boolean>(true);
+  const [showQuip, setShowQuip] = useState<boolean>(false);
   const [burstCount, setBurstCount] = useState<number>(0);
 
   const isHoveredRef = useRef<boolean>(false);
@@ -53,27 +53,58 @@ export function HeaderPet({ isScrolled }: HeaderPetProps) {
     if (!petEl || !rotatorEl || !frameEl) return;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isCompactViewport = () => window.innerWidth < 1024;
 
     const getLogoRestPos = () => {
       const logoEl = frameEl.querySelector<HTMLElement>('a[aria-label="Naveenkumar S - Home"]');
+      const navEl = frameEl.querySelector<HTMLElement>('[data-nav-track]');
+      const actionsEl = frameEl.querySelector<HTMLElement>('[data-nav-actions]');
       const frameRect = frameEl.getBoundingClientRect();
       if (logoEl && frameRect.width > 0) {
         const logoRect = logoEl.getBoundingClientRect();
-        const x = Math.min(
-          frameRect.width - 54,
-          Math.max(12, logoRect.right - frameRect.left + 8)
-        );
-        const y = Math.max(8, frameRect.height * 0.5 - 17);
-        return { x, y };
+        const rightBoundEl = navEl && navEl.getBoundingClientRect().width > 0 ? navEl : actionsEl;
+        const rightBoundLeft = rightBoundEl
+          ? rightBoundEl.getBoundingClientRect().left - frameRect.left
+          : frameRect.width - 56;
+        const idealX = logoRect.right - frameRect.left + 6;
+        const fitsInline = idealX + 46 < rightBoundLeft;
+
+        if (fitsInline) {
+          const y = Math.max(4, frameRect.height * 0.5 - 22);
+          return { x: idealX, y, onRim: false };
+        }
+
+        // Fall back to clearest gap before right actions so logo text is never overlapped
+        const safeRightX = Math.max(10, Math.min(frameRect.width - 54, rightBoundLeft - 48));
+        return { x: safeRightX, y: Math.max(4, frameRect.height * 0.5 - 22), onRim: false };
       }
-      return { x: 185, y: 16 };
+      return { x: 185, y: 13, onRim: false };
     };
 
-    const startPos = getLogoRestPos();
-    gsap.set(petEl, { x: startPos.x, y: startPos.y });
-    gsap.set(rotatorEl, { rotation: 0 });
+    const snapToRest = () => {
+      const logoPos = getLogoRestPos();
+      gsap.set(petEl, { x: logoPos.x, y: logoPos.y });
+      gsap.set(rotatorEl, { rotation: 0 });
+      setEdge(logoPos.onRim ? 'bottom' : 'logo');
+    };
 
-    if (prefersReducedMotion) return;
+    snapToRest();
+
+    const ro = new ResizeObserver(() => {
+      if (isCompactViewport() || (!isHoveredRef.current && mode === 'coding')) {
+        snapToRest();
+      }
+    });
+    ro.observe(frameEl);
+
+    if (prefersReducedMotion || isCompactViewport()) {
+      const handleCompactResize = () => snapToRest();
+      window.addEventListener('resize', handleCompactResize);
+      return () => {
+        ro.disconnect();
+        window.removeEventListener('resize', handleCompactResize);
+      };
+    }
 
     let cancelled = false;
     let loopTimer: ReturnType<typeof setTimeout> | null = null;
@@ -156,30 +187,29 @@ export function HeaderPet({ isScrolled }: HeaderPetProps) {
 
         if (step === 1) {
           // Step onto bottom outside rim under NAVEENKUMAR
-          moveStep(Math.max(24, logoPos.x - 16), fh - 11, 0, 0.85, 'walk', 'bottom');
+          moveStep(Math.max(24, logoPos.x - 16), fh - 14, 0, 0.85, 'walk', 'bottom');
         } else if (step === 2) {
           // Sprint across bottom outside edge with laptop tucked!
-          const rightRunX = gsap.utils.clamp(90, fw - 56, fw * 0.82);
-          moveStep(rightRunX, fh - 11, 0, 1.3, 'run', 'bottom', 'power2.inOut');
+          const rightRunX = gsap.utils.clamp(90, fw - 62, fw * 0.82);
+          moveStep(rightRunX, fh - 14, 0, 1.3, 'run', 'bottom', 'power2.inOut');
         } else if (step === 3) {
-          // Climb right outer edge corner
-          const rightEdgeX = isScrolledRef.current ? fw - 14 : fw - 34;
-          moveStep(rightEdgeX, fh * 0.34, -90, 0.8, 'climb', 'right');
+          // Climb right outer edge corner cleanly outside interactive controls
+          const rightEdgeX = isScrolledRef.current ? fw - 22 : fw - 44;
+          moveStep(rightEdgeX, fh * 0.45, -90, 0.8, 'climb', 'right');
         } else if (step === 4) {
-          // Run along top outside ledge!
-          const topY = isScrolledRef.current ? -18 : 2;
-          const midLeftX = gsap.utils.clamp(40, fw - 80, fw * 0.25);
-          moveStep(midLeftX, topY, 0, 1.4, 'run', 'top', 'power1.inOut');
+          // Patrol along bottom-mid rim away from top nav track links
+          const midLeftX = gsap.utils.clamp(40, fw - 90, fw * 0.25);
+          moveStep(midLeftX, fh - 14, 0, 1.35, 'run', 'bottom', 'power1.inOut');
         } else if (step === 5) {
-          // Climb down left outer edge near NAVEENKUMAR
-          const leftX = isScrolledRef.current ? -14 : 6;
-          moveStep(leftX, fh * 0.34, 90, 0.85, 'climb', 'left');
+          // Climb left outer edge near NAVEENKUMAR
+          const leftX = isScrolledRef.current ? -12 : 8;
+          moveStep(leftX, fh * 0.4, 90, 0.85, 'climb', 'left');
         } else if (step === 6) {
           // Walk along bottom edge back toward NAVEENKUMAR
-          moveStep(logoPos.x, fh - 11, 0, 1.0, 'walk', 'bottom');
+          moveStep(logoPos.x, fh - 14, 0, 1.0, 'walk', 'bottom');
         } else {
           // Hop back onto coding perch beside NAVEENKUMAR name
-          moveStep(logoPos.x, logoPos.y, 0, 0.75, 'walk', 'logo');
+          moveStep(logoPos.x, logoPos.y, 0, 0.75, 'walk', logoPos.onRim ? 'bottom' : 'logo');
         }
       }, pauseMs);
     };
@@ -198,6 +228,7 @@ export function HeaderPet({ isScrolled }: HeaderPetProps) {
 
     return () => {
       cancelled = true;
+      ro.disconnect();
       if (loopTimer) clearTimeout(loopTimer);
       tweenRef.current?.kill();
       rotTweenRef.current?.kill();
@@ -205,6 +236,37 @@ export function HeaderPet({ isScrolled }: HeaderPetProps) {
       window.removeEventListener('resize', handleResize);
     };
   }, []);
+
+  // Re-align cleanly after scrolled pill frame transition finishes (320ms)
+  useEffect(() => {
+    const petEl = petWrapRef.current;
+    const rotatorEl = rotatorRef.current;
+    const frameEl = petEl?.parentElement;
+    if (!petEl || !rotatorEl || !frameEl) return;
+
+    const timer = setTimeout(() => {
+      if (isHoveredRef.current) return;
+      const logoEl = frameEl.querySelector<HTMLElement>('a[aria-label="Naveenkumar S - Home"]');
+      const navEl = frameEl.querySelector<HTMLElement>('[data-nav-track]');
+      const actionsEl = frameEl.querySelector<HTMLElement>('[data-nav-actions]');
+      const frameRect = frameEl.getBoundingClientRect();
+      if (!logoEl || frameRect.width <= 0) return;
+
+      const logoRect = logoEl.getBoundingClientRect();
+      const rightBoundEl = navEl && navEl.getBoundingClientRect().width > 0 ? navEl : actionsEl;
+      const rightBoundLeft = rightBoundEl
+        ? rightBoundEl.getBoundingClientRect().left - frameRect.left
+        : frameRect.width - 56;
+      const idealX = logoRect.right - frameRect.left + 6;
+      const x = idealX + 46 < rightBoundLeft ? idealX : Math.max(10, Math.min(frameRect.width - 54, rightBoundLeft - 48));
+      const y = Math.max(4, frameRect.height * 0.5 - 22);
+      gsap.to(petEl, { x, y, duration: 0.25, ease: 'power2.out', overwrite: 'auto' });
+      gsap.set(rotatorEl, { rotation: 0 });
+      setEdge('logo');
+    }, 340);
+
+    return () => clearTimeout(timer);
+  }, [isScrolled]);
 
   // Auto-hide quip softly after 3.2s unless hovered
   useEffect(() => {

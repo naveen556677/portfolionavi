@@ -81,23 +81,38 @@ export function Providers({ children }: { children: React.ReactNode }) {
   const [mounted, setMounted] = useState(false);
   const lenisRef = useRef<Lenis | null>(null);
 
-  // Initialize Lenis smooth scroll synced 1:1 with GSAP ScrollTrigger ticker
+  // Initialize Lenis smooth scroll on desktop/tablet (use native momentum scrolling on small touch phones)
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
     ).matches;
+    const isSmallPhone =
+      window.matchMedia('(pointer: coarse)').matches && window.innerWidth < 768;
 
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion || isSmallPhone) return;
 
     const lenis = new Lenis({
       lerp: 0.085,
       smoothWheel: true,
       wheelMultiplier: 0.95,
-      touchMultiplier: 1.8,
+      touchMultiplier: 1.5,
     });
 
     lenisRef.current = lenis;
     lenis.on('scroll', ScrollTrigger.update);
+
+    // Sync background scroll lock when navigation drawer opens
+    const bodyObserver = new MutationObserver(() => {
+      if (document.body.classList.contains('mobile-nav-locked')) {
+        lenis.stop();
+      } else {
+        lenis.start();
+      }
+    });
+    bodyObserver.observe(document.body, {
+      attributes: true,
+      attributeFilter: ['class'],
+    });
 
     const tick = (time: number) => {
       lenis.raf(time * 1000);
@@ -127,6 +142,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
     document.addEventListener('click', handleAnchorClick);
 
     return () => {
+      bodyObserver.disconnect();
       document.removeEventListener('click', handleAnchorClick);
       gsap.ticker.remove(tick);
       lenis.destroy();

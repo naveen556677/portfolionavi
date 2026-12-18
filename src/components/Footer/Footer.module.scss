@@ -4,7 +4,7 @@
 .footer {
   background-color: var(--color-bg-contrast);
   color: var(--color-text-on-contrast);
-  padding: vars.$spacing-3xl 0 5.5rem 0;
+  padding: clamp(2.5rem, 6vw, 4rem) 0 clamp(5.5rem, 12vw, 6.5rem) 0;
   position: relative;
   z-index: 10;
   overflow: hidden;
@@ -43,20 +43,12 @@
     display: flex;
     flex-wrap: wrap;
     font-family: vars.$font-display;
-    font-size: 3.25rem;
+    font-size: clamp(2.05rem, 8.2vw, 6.75rem);
     font-weight: 900;
-    line-height: 0.92;
+    line-height: 0.94;
     letter-spacing: -0.02em;
     text-transform: uppercase;
     color: var(--color-text-on-contrast);
-
-    @include mix.sm {
-      font-size: 5rem;
-    }
-
-    @include mix.lg {
-      font-size: 6.75rem;
-    }
   }
 
   &__char {
@@ -98,6 +90,8 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
+    min-height: 44px;
+    padding-block: 4px;
     color: var(--color-text-on-contrast);
   }
 
@@ -127,6 +121,9 @@
   }
 
   &__email {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     font-family: vars.$font-mono;
     font-size: 0.85rem;
     font-weight: 600;
@@ -156,10 +153,15 @@
 
   &__navLinks {
     @include mix.flex-col;
-    gap: vars.$spacing-sm;
+    gap: 2px;
   }
 
   &__navLink {
+    display: inline-flex;
+    align-items: center;
+    min-width: 52px;
+    min-height: 44px;
+    padding-inline: 2px;
     font-family: vars.$font-mono;
     font-size: 0.82rem;
     text-transform: uppercase;
@@ -180,8 +182,8 @@
 
   &__socialIcon {
     @include mix.flex-center;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     border-radius: vars.$radius-full;
     border: 1px solid var(--color-border-contrast);
     color: var(--color-text-on-contrast);
@@ -216,13 +218,14 @@
   &__backToTop {
     @include mix.flex-center;
     gap: 6px;
+    min-height: 44px;
     font-family: vars.$font-mono;
     font-size: 0.75rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     color: var(--color-text-on-contrast);
-    padding: 7px 16px;
+    padding: 8px 18px;
     border-radius: vars.$radius-full;
     border: 1px solid var(--color-border-contrast);
     transition: background-color vars.$transition-fast, color vars.$transition-fast, transform vars.$transition-fast;
@@ -267,6 +270,10 @@
     white-space: nowrap;
     animation: marquee 22s linear infinite;
 
+    @media (max-width: 767px) {
+      animation: none;
+    }
+
     @include mix.reduced-motion {
       animation: none;
     }
@@ -277,6 +284,7 @@
     z-index: 2;
     @include mix.flex-center;
     gap: 8px;
+    min-height: 44px;
     padding: 12px 26px;
     border-radius: vars.$radius-full;
     background-color: var(--color-bg-contrast);

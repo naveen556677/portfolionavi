@@ -3,14 +3,10 @@
 
 .hero {
   position: relative;
-  padding-top: calc(70px + vars.$spacing-2xl);
-  padding-bottom: vars.$spacing-3xl;
+  min-height: 100dvh;
+  padding-top: calc(70px + clamp(0.65rem, 2vw, 1.85rem));
+  padding-bottom: clamp(3rem, 5vw, 4.5rem);
   overflow: hidden;
-
-  @include mix.md {
-    padding-top: calc(70px + vars.$spacing-3xl);
-    padding-bottom: vars.$spacing-4xl;
-  }
 
   &__container {
     position: relative;
@@ -24,10 +20,10 @@
   &__topMeta {
     display: flex;
     flex-direction: column;
-    gap: vars.$spacing-sm;
-    padding-bottom: vars.$spacing-lg;
+    gap: vars.$spacing-xs;
+    padding-bottom: clamp(0.5rem, 1.2vw, 0.9rem);
     border-bottom: 1px solid var(--color-border-subtle);
-    margin-bottom: vars.$spacing-2xl;
+    margin-bottom: clamp(0.65rem, 1.8vw, 1.25rem);
 
     @include mix.md {
       flex-direction: row;
@@ -80,26 +76,48 @@
     opacity: 0.5;
   }
 
-  &__headlineBlock {
-    margin-bottom: vars.$spacing-2xl;
+  &__mainGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+    margin-bottom: clamp(1.25rem, 3vw, 2rem);
 
-    @include mix.md {
-      margin-bottom: vars.$spacing-3xl;
+    @include mix.lg {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr);
+      align-items: center;
     }
   }
 
+  &__headlineBlock {
+    @include mix.flex-col;
+    gap: clamp(0.7rem, 1.8vw, 1.15rem);
+    min-width: 0;
+  }
+
   &__kicker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
     font-family: vars.$font-mono;
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    color: var(--color-text-tertiary);
-    margin-bottom: vars.$spacing-md;
+    font-size: clamp(0.74rem, 1.8vw, 0.9rem);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+  }
+
+  &__kickerName {
+    color: var(--color-text-primary);
+  }
+
+  &__kickerRole {
+    color: var(--color-accent);
   }
 
   &__title {
     font-family: vars.$font-display;
-    font-size: 2.75rem;
+    font-size: clamp(1.85rem, 5.2vw, 4.45rem);
     font-weight: 800;
     letter-spacing: -0.02em;
     line-height: 0.98;
@@ -109,18 +127,6 @@
     flex-wrap: wrap;
     column-gap: 0.24em;
     row-gap: 0.06em;
-
-    @include mix.sm {
-      font-size: 4rem;
-    }
-
-    @include mix.md {
-      font-size: 5rem;
-    }
-
-    @include mix.xl {
-      font-size: 5.85rem;
-    }
   }
 
   &__wordMask {
@@ -143,36 +149,33 @@
 
   &__bottomSplit {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: vars.$spacing-2xl;
-    padding-top: vars.$spacing-2xl;
+    grid-template-columns: minmax(0, 1fr);
+    gap: vars.$spacing-lg;
+    padding-top: vars.$spacing-lg;
     border-top: 1px solid var(--color-border-subtle);
 
     @include mix.lg {
-      grid-template-columns: 1.25fr 0.9fr;
-      gap: vars.$spacing-3xl;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: vars.$spacing-xl;
       align-items: center;
     }
   }
 
   &__leftCol {
     @include mix.flex-col;
-    gap: vars.$spacing-xl;
+    gap: vars.$spacing-md;
+    min-width: 0;
   }
 
   &__subtitle {
-    font-size: 1rem;
-    line-height: 1.65;
+    font-size: clamp(0.92rem, 1.6vw, 1.06rem);
+    line-height: 1.55;
     color: var(--color-text-secondary);
     max-width: 600px;
 
     strong {
       color: var(--color-text-primary);
       font-weight: 600;
-    }
-
-    @include mix.md {
-      font-size: 1.075rem;
     }
   }
 
@@ -186,7 +189,8 @@
   &__socialLink {
     @include mix.flex-center;
     gap: 6px;
-    padding: 7px 14px;
+    min-height: 44px;
+    padding: 8px 14px;
     border-radius: vars.$radius-full;
     background-color: var(--color-bg-tertiary);
     border: 1px solid var(--color-border-subtle);
@@ -208,6 +212,7 @@
   &__rightCol {
     @include mix.flex-col;
     gap: vars.$spacing-lg;
+    min-width: 0;
   }
 
   &__actions {
@@ -225,7 +230,8 @@
   &__primaryBtn {
     @include mix.flex-center;
     gap: 8px;
-    padding: 14px 24px;
+    min-height: 46px;
+    padding: 12px 22px;
     font-family: vars.$font-mono;
     font-size: 0.8rem;
     font-weight: 600;
@@ -254,7 +260,8 @@
   &__secondaryBtn {
     @include mix.flex-center;
     gap: 8px;
-    padding: 14px 22px;
+    min-height: 46px;
+    padding: 12px 20px;
     font-family: vars.$font-mono;
     font-size: 0.8rem;
     font-weight: 600;
@@ -274,14 +281,14 @@
 
   &__stats {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     border: 1px solid var(--color-border-subtle);
     border-radius: vars.$radius-md;
     background-color: var(--color-bg-secondary);
     overflow: hidden;
 
     @include mix.sm {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
@@ -334,14 +341,15 @@
   &__scrollCueWrap {
     display: flex;
     justify-content: flex-start;
-    margin-top: vars.$spacing-2xl;
+    margin-top: clamp(1rem, 2.5vw, 1.75rem);
   }
 
   &__scrollCue {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 16px;
+    min-height: 44px;
+    padding: 10px 16px;
     border-radius: vars.$radius-full;
     border: 1px solid var(--color-border-subtle);
     background-color: var(--color-bg-secondary);

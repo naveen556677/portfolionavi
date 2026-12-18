@@ -3,23 +3,26 @@
 
 .settings {
   position: fixed;
-  bottom: 24px;
-  left: 24px;
+  bottom: 20px;
+  left: 20px;
   z-index: vars.$z-settings;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: vars.$spacing-sm;
+  max-width: calc(100vw - 24px);
 
   @include mix.xs {
-    bottom: 16px;
-    left: 16px;
+    bottom: 14px;
+    left: 12px;
   }
 
   &__trigger {
     @include mix.flex-center;
     gap: 8px;
-    padding: 11px 16px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 10px 14px;
     border-radius: vars.$radius-full;
     background-color: var(--color-bg-solid);
     color: var(--color-text-primary);
@@ -49,9 +52,10 @@
   }
 
   &__panel {
-    width: min(320px, calc(100vw - 32px));
-    max-height: calc(100vh - 110px);
+    width: min(320px, calc(100vw - 24px));
+    max-height: calc(100dvh - 152px);
     overflow-y: auto;
+    overscroll-behavior: contain;
     background-color: var(--color-bg-solid);
     color: var(--color-text-primary);
     border: 1px solid var(--color-border-subtle);
@@ -86,8 +90,8 @@
 
   &__closeBtn {
     @include mix.flex-center;
-    width: 28px;
-    height: 28px;
+    width: 44px;
+    height: 44px;
     border-radius: vars.$radius-full;
     border: 1px solid var(--color-border-subtle);
     color: var(--color-text-secondary);
@@ -121,14 +125,19 @@
 
   &__themeGrid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: 6px;
+
+    @media (min-width: 360px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   &__themeBtn {
     display: flex;
     align-items: center;
     gap: 8px;
+    min-height: 44px;
     padding: 8px 10px;
     border-radius: vars.$radius-md;
     background-color: var(--color-bg-secondary);
@@ -198,6 +207,7 @@
   &__fontBtn {
     @include mix.flex-between;
     gap: 8px;
+    min-height: 44px;
     padding: 8px 12px;
     border-radius: vars.$radius-md;
     background-color: var(--color-bg-secondary);
@@ -245,14 +255,19 @@
 
   &__petGrid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: 6px;
+
+    @media (min-width: 360px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   &__petBtn {
     display: flex;
     align-items: center;
     gap: 7px;
+    min-height: 44px;
     padding: 7px 10px;
     border-radius: vars.$radius-md;
     background-color: var(--color-bg-secondary);

@@ -17,7 +17,7 @@
     display: none;
   }
 
-  @media (hover: none), (pointer: coarse) {
+  @media (max-width: 1023px), (hover: none), (pointer: coarse) {
     display: none;
   }
 }

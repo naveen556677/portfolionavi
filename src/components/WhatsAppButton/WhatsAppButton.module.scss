@@ -3,16 +3,26 @@
 
 .whatsapp {
   position: fixed;
-  bottom: 24px;
-  right: 24px;
+  bottom: 14px;
+  right: 12px;
   z-index: vars.$z-floating;
+
+  @include mix.sm {
+    bottom: 24px;
+    right: 24px;
+  }
 
   &__button {
     @include mix.flex-center;
     position: relative;
-    width: 52px;
-    height: 52px;
+    width: 48px;
+    height: 48px;
     border-radius: vars.$radius-full;
+
+    @include mix.sm {
+      width: 52px;
+      height: 52px;
+    }
     background-color: var(--color-badge-bg);
     color: var(--color-badge-text);
     border: 1px solid var(--color-border-subtle);
@@ -43,6 +53,11 @@
     opacity: 0.55;
     animation: pulse-ring 2.6s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
     z-index: 1;
+
+    @media (max-width: 767px) {
+      animation: none;
+      display: none;
+    }
 
     @include mix.reduced-motion {
       animation: none;

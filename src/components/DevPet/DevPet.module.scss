@@ -3,7 +3,7 @@
 
 .petDock {
   position: fixed;
-  bottom: 14px;
+  bottom: 12px;
   left: 0;
   z-index: vars.$z-floating;
   display: flex;
@@ -11,9 +11,13 @@
   align-items: center;
   will-change: transform;
 
+  @include mix.sm {
+    bottom: 16px;
+  }
+
   &__bubble {
     position: absolute;
-    bottom: 98px;
+    bottom: 112px;
     left: 50%;
     transform: translateX(-50%);
     padding: 5px 11px;
@@ -30,7 +34,7 @@
     pointer-events: none;
 
     @include mix.xs {
-      max-width: min(220px, calc(100vw - 48px));
+      max-width: min(210px, calc(100vw - 48px));
       white-space: normal;
       text-align: center;
       line-height: 1.25;
@@ -53,38 +57,43 @@
   }
 
   &__switcher {
+    position: absolute;
+    bottom: 64px;
+    left: 50%;
+    transform: translateX(-50%) translateY(6px) scale(0.95);
     display: flex;
     align-items: center;
-    gap: 3px;
-    padding: 3px;
-    margin-bottom: 4px;
+    gap: 4px;
+    padding: 4px;
     border-radius: vars.$radius-full;
     background-color: var(--color-bg-solid);
     border: 1px solid var(--color-border-subtle);
     box-shadow: var(--shadow-hover);
     opacity: 0;
-    transform: translateY(6px) scale(0.95);
     pointer-events: none;
     transition: opacity 180ms ease, transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
 
     &--open {
       opacity: 1;
-      transform: translateY(0) scale(1);
+      transform: translateX(-50%) translateY(0) scale(1);
       pointer-events: auto;
     }
   }
 
   &:focus-within &__switcher {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateX(-50%) translateY(0) scale(1);
     pointer-events: auto;
   }
 
   &__swapBtn {
-    padding: 3px 8px;
+    @include mix.flex-center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 4px 10px;
     border-radius: vars.$radius-full;
     font-family: vars.$font-mono;
-    font-size: 0.6rem;
+    font-size: 0.62rem;
     font-weight: 700;
     text-transform: uppercase;
     color: var(--color-text-secondary);
@@ -106,8 +115,8 @@
 
   &__followBtn {
     @include mix.flex-center;
-    width: 20px;
-    height: 20px;
+    width: 44px;
+    height: 44px;
     border-radius: vars.$radius-full;
     color: var(--color-text-tertiary);
     transition: background-color vars.$transition-fast, color vars.$transition-fast;
@@ -124,8 +133,8 @@
 
   &__closeBtn {
     @include mix.flex-center;
-    width: 20px;
-    height: 20px;
+    width: 44px;
+    height: 44px;
     border-radius: vars.$radius-full;
     color: var(--color-text-tertiary);
     transition: background-color vars.$transition-fast, color vars.$transition-fast;
@@ -263,6 +272,10 @@
       animation: cat-tail 0.65s ease-in-out infinite;
     }
 
+    @media (max-width: 767px) {
+      animation: none;
+    }
+
     @include mix.reduced-motion {
       animation: none;
     }
@@ -279,6 +292,10 @@
     transform-origin: 32px 32px;
     animation: pet-orbit-spin 8s linear infinite;
 
+    @media (max-width: 767px) {
+      animation: none;
+    }
+
     @include mix.reduced-motion {
       animation: none;
     }
@@ -287,6 +304,10 @@
   &__blink {
     transform-origin: center 30px;
     animation: pet-blink 4.2s infinite;
+
+    @media (max-width: 767px) {
+      animation: none;
+    }
 
     @include mix.reduced-motion {
       animation: none;

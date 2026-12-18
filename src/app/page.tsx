@@ -49,11 +49,11 @@ export default function HomePage() {
         <Hero />
         <Marquee />
         <SectionDivider variant="step" />
-        <FeatureCards />
-        <SectionDivider variant="wave" />
-        <About />
-        <SectionDivider variant="grid" />
         <ProjectTabs />
+        <SectionDivider variant="wave" />
+        <FeatureCards />
+        <SectionDivider variant="grid" />
+        <About />
         <SectionDivider variant="step" />
         <Timeline />
         <SectionDivider variant="wave" />

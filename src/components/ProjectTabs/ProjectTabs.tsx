@@ -273,7 +273,7 @@ export function ProjectTabs() {
     <section ref={sectionRef} id="projects" className={styles.projects}>
       <div className="container">
         <SectionHeading
-          badge="03 — Selected Works"
+          badge="01 — Selected Projects"
           title="Production Systems Built for Scale"
           accentWord="Scale"
           description="Real-world commercial platforms featuring live GPS tracking, payment gateways, and automated customer notification pipelines."
@@ -350,13 +350,13 @@ export function ProjectTabs() {
                     </div>
 
                     <h3 className={styles.projects__heading}>{project.title}</h3>
-                    <h4 className={styles.projects__subheading}>{project.subtitle}</h4>
+                    <p className={styles.projects__subheading}>{project.subtitle}</p>
 
                     <p className={styles.projects__desc}>{project.description}</p>
 
                     {/* Architecture Highlights */}
                     <div className={styles.projects__featureList}>
-                      <h5 className={styles.projects__featureListTitle}>[ KEY ACCOMPLISHMENTS ]</h5>
+                      <h4 className={styles.projects__featureListTitle}>[ KEY ACCOMPLISHMENTS ]</h4>
                       {project.features.map((feature, i) => (
                         <div key={i} className={styles.projects__featureItem}>
                           <span className={styles.projects__featureCheck}>
@@ -570,7 +570,7 @@ export function ProjectTabs() {
                                 </div>
 
                                 <div className={styles.mockupAgri__summary}>
-                                  <h6 className={styles.mockupAgri__summaryTitle}>Checkout Pipeline</h6>
+                                  <p className={styles.mockupAgri__summaryTitle}>Checkout Pipeline</p>
                                   <div className={styles.mockupAgri__metricRow}>
                                     <span>Payment Gateway</span>
                                     <strong>Razorpay</strong>

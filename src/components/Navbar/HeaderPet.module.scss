@@ -6,14 +6,14 @@
   top: 0;
   left: 0;
   z-index: 4;
-  width: 38px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   pointer-events: none;
   will-change: transform;
 
   &__rotator {
-    width: 38px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -23,8 +23,8 @@
   &__btn {
     pointer-events: auto;
     @include mix.flex-center;
-    width: 38px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     border-radius: vars.$radius-full;
     cursor: pointer;
@@ -123,6 +123,7 @@
     top: calc(100% + 4px);
     left: 50%;
     transform: translateX(-50%);
+    max-width: 180px;
     padding: 3px 9px;
     border-radius: vars.$radius-full;
     background-color: var(--color-badge-bg);
@@ -135,6 +136,17 @@
     white-space: nowrap;
     box-shadow: var(--shadow-hover);
     pointer-events: none;
+  }
+
+  &[data-edge='left'] .headerPet__bubble {
+    left: 0;
+    transform: none;
+  }
+
+  &[data-edge='right'] .headerPet__bubble {
+    left: auto;
+    right: 0;
+    transform: none;
   }
 
   @include mix.reduced-motion {

@@ -17,12 +17,17 @@ export function Preloader({ onComplete }: PreloaderProps) {
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isPhone = window.innerWidth < 768;
     if (prefersReducedMotion) {
       setProgress(100);
       setIsDone(true);
       onComplete?.();
       return;
     }
+
+    const stepDelay = isPhone ? 24 : 52;
+    const minStep = isPhone ? 20 : 9;
+    const settleDelay = isPhone ? 120 : 340;
 
     const timer = setInterval(() => {
       setProgress((prev) => {
@@ -31,13 +36,13 @@ export function Preloader({ onComplete }: PreloaderProps) {
           setTimeout(() => {
             setIsDone(true);
             if (onComplete) onComplete();
-          }, 340);
+          }, settleDelay);
           return 100;
         }
-        const increment = Math.floor(Math.random() * 14) + 9;
+        const increment = Math.floor(Math.random() * 14) + minStep;
         return Math.min(prev + increment, 100);
       });
-    }, 52);
+    }, stepDelay);
 
     return () => clearInterval(timer);
   }, [onComplete]);

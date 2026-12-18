@@ -2,23 +2,24 @@
 @use '../../styles/mixins' as mix;
 
 .features {
-  padding: vars.$spacing-4xl 0;
+  padding: clamp(2.75rem, 6vw, 5.5rem) 0;
   position: relative;
+  overflow-x: clip;
 
   &__grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     border: 1px solid var(--color-border-subtle);
     border-radius: vars.$radius-lg;
     background-color: var(--color-bg-secondary);
     overflow: hidden;
 
     @include mix.sm {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     @include mix.lg {
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 
@@ -140,13 +141,13 @@
 
   &__title {
     font-family: vars.$font-display;
-    font-size: 1.75rem;
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
     font-weight: 800;
     color: var(--color-text-primary);
     letter-spacing: -0.01em;
     text-transform: uppercase;
     margin-bottom: vars.$spacing-sm;
-    line-height: 1.05;
+    line-height: 1.08;
   }
 
   &__description {

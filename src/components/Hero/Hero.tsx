@@ -18,22 +18,13 @@ import styles from './Hero.module.scss';
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const HERO_HEADLINE_WORDS: { text: string; highlight?: boolean }[] = [
-  { text: 'I' },
-  { text: 'care' },
-  { text: 'about' },
-  { text: 'the' },
-  { text: 'engineering', highlight: true },
-  { text: 'details' },
-  { text: 'that' },
-  { text: 'make' },
+  { text: 'Engineering', highlight: true },
+  { text: 'fast,' },
+  { text: 'fluid' },
   { text: 'web' },
   { text: '&' },
   { text: 'mobile' },
-  { text: 'apps' },
-  { text: 'fast,' },
-  { text: 'fluid' },
-  { text: '&' },
-  { text: 'reliable.' },
+  { text: 'apps.' },
 ];
 
 export function Hero() {
@@ -47,13 +38,13 @@ export function Hero() {
       if (!hero || !headline) return;
 
       const mm = gsap.matchMedia();
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
+      mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
         gsap.fromTo(
           headline,
           { y: 0, opacity: 1 },
           {
-            y: -48,
-            opacity: 0.45,
+            y: -36,
+            opacity: 0.55,
             ease: 'none',
             scrollTrigger: {
               trigger: hero,
@@ -64,8 +55,8 @@ export function Hero() {
           }
         );
 
-        // Subtle momentum lean on headline block with scroll velocity
-        const clampSkew = gsap.utils.clamp(-1.6, 1.6);
+        // Subtle momentum lean on headline block with scroll velocity (desktop/tablet only)
+        const clampSkew = gsap.utils.clamp(-1.4, 1.4);
         const resetSkew = gsap.quickTo(headline, 'skewY', { duration: 0.45, ease: 'power3.out' });
         ScrollTrigger.create({
           trigger: hero,
@@ -150,43 +141,41 @@ export function Hero() {
             </div>
           </motion.div>
 
-          {/* Word-by-Word Masked Headline Reveal */}
-          <div ref={headlineParallaxRef} className={styles.hero__headlineBlock}>
-            <motion.p variants={itemVariants} className={styles.hero__kicker}>
-              [ {resumeData.name.toUpperCase()} — {resumeData.title.toUpperCase()} ]
-            </motion.p>
-            <motion.h1
-              className={styles.hero__title}
-              variants={titleContainerVariants}
-              initial="hidden"
-              animate="visible"
-            >
-              {HERO_HEADLINE_WORDS.map((word, index) => (
-                <span key={`${word.text}-${index}`} className={styles.hero__wordMask}>
-                  <motion.span
-                    variants={wordVariants}
-                    className={word.highlight ? styles.hero__highlight : styles.hero__word}
-                  >
-                    {word.text}
-                  </motion.span>
-                </span>
-              ))}
-            </motion.h1>
-          </div>
+          {/* Primary Above-the-Fold Grid: Identity + H1 + 1-Line Summary + Main CTA beside Visual Orbit */}
+          <div className={styles.hero__mainGrid}>
+            <div ref={headlineParallaxRef} className={styles.hero__headlineBlock}>
+              <motion.p variants={itemVariants} className={styles.hero__kicker}>
+                <span className={styles.hero__kickerName}>{resumeData.name}</span>
+                <span className={styles.hero__metaSep}>—</span>
+                <span className={styles.hero__kickerRole}>{resumeData.title}</span>
+              </motion.p>
 
-          {/* Editorial Bottom Split */}
-          <motion.div variants={itemVariants} className={styles.hero__bottomSplit}>
-            <div className={styles.hero__leftCol}>
-              <p className={styles.hero__subtitle}>
-                Software Developer with <strong>1.5+ years of hands-on experience</strong>{' '}
-                building scalable web applications and cross-platform mobile apps with{' '}
-                <strong>React.js, React Native, and Next.js</strong>. Production delivery
-                across live logistics, Google Maps tracking, Razorpay &amp; Zoho Billing
-                payments, and Firebase push pipelines.
-              </p>
+              <motion.h1
+                className={styles.hero__title}
+                variants={titleContainerVariants}
+                initial="hidden"
+                animate="visible"
+              >
+                {HERO_HEADLINE_WORDS.map((word, index) => (
+                  <span key={`${word.text}-${index}`} className={styles.hero__wordMask}>
+                    <motion.span
+                      variants={wordVariants}
+                      className={word.highlight ? styles.hero__highlight : styles.hero__word}
+                    >
+                      {word.text}
+                    </motion.span>
+                  </span>
+                ))}
+              </motion.h1>
 
-              {/* Primary Pill CTAs + Functional CV Download */}
-              <div className={styles.hero__actions}>
+              <motion.p variants={itemVariants} className={styles.hero__subtitle}>
+                <strong>1.5+ years</strong> building real-time{' '}
+                <strong>React.js, React Native &amp; Next.js</strong> products with Google Maps,
+                Razorpay &amp; Firebase.
+              </motion.p>
+
+              {/* Primary Pill CTAs immediately visible above the fold */}
+              <motion.div variants={itemVariants} className={styles.hero__actions}>
                 <Magnetic strength={0.26} cursorLabel="CONNECT">
                   <motion.div
                     whileHover={{ y: -3, scale: 1.02 }}
@@ -202,7 +191,7 @@ export function Hero() {
 
                 <DownloadCVButton variant="primary" label="Download CV" />
 
-                <Magnetic strength={0.22} cursorLabel="WORKS">
+                <Magnetic strength={0.22} cursorLabel="PROJECTS">
                   <motion.div
                     whileHover={{ y: -3, scale: 1.02 }}
                     whileTap={{ scale: 0.97 }}
@@ -214,9 +203,17 @@ export function Hero() {
                     </Link>
                   </motion.div>
                 </Magnetic>
-              </div>
+              </motion.div>
+            </div>
 
-              {/* Direct Social Pills */}
+            <motion.div variants={itemVariants} className={styles.hero__rightCol}>
+              <HeroVisual />
+            </motion.div>
+          </div>
+
+          {/* Editorial Lower Strip: Direct Socials + Key Metrics */}
+          <motion.div variants={itemVariants} className={styles.hero__bottomSplit}>
+            <div className={styles.hero__leftCol}>
               <div className={styles.hero__socials}>
                 <motion.a
                   whileHover={{ y: -2, scale: 1.03 }}
@@ -268,52 +265,48 @@ export function Hero() {
                   <span>Call</span>
                 </motion.a>
               </div>
-
-              {/* Architectural Hairline Stats Grid */}
-              <div className={styles.hero__stats}>
-                <motion.div
-                  whileHover={{ y: -2 }}
-                  className={styles.hero__statCard}
-                >
-                  <span className={styles.hero__statIndex}>01</span>
-                  <span className={styles.hero__statNumber}>
-                    <CountUp value={1.5} decimals={1} suffix="+ YRS" />
-                  </span>
-                  <span className={styles.hero__statLabel}>Production Experience</span>
-                </motion.div>
-
-                <motion.div
-                  whileHover={{ y: -2 }}
-                  className={styles.hero__statCard}
-                >
-                  <span className={styles.hero__statIndex}>02</span>
-                  <span className={styles.hero__statNumber}>
-                    <CountUp value={2} suffix=" SUITES" />
-                  </span>
-                  <span className={styles.hero__statLabel}>Web &amp; Mobile Platforms</span>
-                </motion.div>
-
-                <motion.div
-                  whileHover={{ y: -2 }}
-                  className={styles.hero__statCard}
-                >
-                  <span className={styles.hero__statIndex}>03</span>
-                  <span className={styles.hero__statNumber}>
-                    <CountUp value={6} suffix="-STAGE" />
-                  </span>
-                  <span className={styles.hero__statLabel}>Maps, Pay &amp; FCM APIs</span>
-                </motion.div>
-              </div>
             </div>
 
-            <div className={styles.hero__rightCol}>
-              <HeroVisual />
+            {/* Architectural Hairline Stats Grid */}
+            <div className={styles.hero__stats}>
+              <motion.div
+                whileHover={{ y: -2 }}
+                className={styles.hero__statCard}
+              >
+                <span className={styles.hero__statIndex}>01</span>
+                <span className={styles.hero__statNumber}>
+                  <CountUp value={1.5} decimals={1} suffix="+ YRS" />
+                </span>
+                <span className={styles.hero__statLabel}>Production Experience</span>
+              </motion.div>
+
+              <motion.div
+                whileHover={{ y: -2 }}
+                className={styles.hero__statCard}
+              >
+                <span className={styles.hero__statIndex}>02</span>
+                <span className={styles.hero__statNumber}>
+                  <CountUp value={2} suffix=" SUITES" />
+                </span>
+                <span className={styles.hero__statLabel}>Web &amp; Mobile Platforms</span>
+              </motion.div>
+
+              <motion.div
+                whileHover={{ y: -2 }}
+                className={styles.hero__statCard}
+              >
+                <span className={styles.hero__statIndex}>03</span>
+                <span className={styles.hero__statNumber}>
+                  <CountUp value={6} suffix="-STAGE" />
+                </span>
+                <span className={styles.hero__statLabel}>Maps, Pay &amp; FCM APIs</span>
+              </motion.div>
             </div>
           </motion.div>
 
           {/* Animated Scroll Explore Prompt */}
           <motion.div variants={itemVariants} className={styles.hero__scrollCueWrap}>
-            <Link href="#strengths" className={styles.hero__scrollCue} data-cursor="pill" data-cursor-label="EXPLORE">
+            <Link href="#projects" className={styles.hero__scrollCue} data-cursor="pill" data-cursor-label="PROJECTS">
               <span className={styles.hero__scrollCueText}>SCROLL TO EXPLORE</span>
               <motion.span
                 animate={{ y: [0, 5, 0] }}

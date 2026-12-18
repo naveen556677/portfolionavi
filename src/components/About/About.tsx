@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -45,14 +46,15 @@ export function About() {
         const skillsCard = grid.querySelector('[data-about-skills]');
 
         if (bioCard && skillsCard) {
+          const isDesktop = window.innerWidth >= 1024;
           gsap.fromTo(
             bioCard,
-            { x: -28, y: 36, opacity: 0 },
+            isDesktop ? { x: -24, y: 28, opacity: 0 } : { y: 24, opacity: 0 },
             {
               x: 0,
               y: 0,
               opacity: 1,
-              duration: 0.78,
+              duration: 0.72,
               ease: 'power3.out',
               scrollTrigger: {
                 trigger: grid,
@@ -64,13 +66,13 @@ export function About() {
 
           gsap.fromTo(
             skillsCard,
-            { x: 28, y: 36, opacity: 0 },
+            isDesktop ? { x: 24, y: 28, opacity: 0 } : { y: 24, opacity: 0 },
             {
               x: 0,
               y: 0,
               opacity: 1,
-              duration: 0.78,
-              delay: 0.12,
+              duration: 0.72,
+              delay: isDesktop ? 0.12 : 0.06,
               ease: 'power3.out',
               scrollTrigger: {
                 trigger: grid,
@@ -185,7 +187,7 @@ export function About() {
     <section ref={sectionRef} id="about" className={styles.about}>
       <div className="container">
         <SectionHeading
-          badge="02 — About & Stack"
+          badge="03 — About & Tech Matrix"
           title="Built With Craft From Interface to API"
           accentWord="Craft"
           description="A dedicated software developer focused on frontend precision, resilient state architecture, and reliable real-time production systems."
@@ -351,6 +353,13 @@ export function About() {
           <div ref={visualViewportRef} className={styles.about__visualViewport}>
             <div ref={visualImgRef} className={styles.about__visualGrid}>
               <div className={styles.about__studioPane}>
+                <Image
+                  src="/images/skills-architecture.jpg"
+                  alt="Technical architecture visual combining React Native, Next.js, Google Maps and Firebase workflows"
+                  fill
+                  sizes="(max-width: 1023px) 100vw, 44vw"
+                  className={styles.about__visualPhoto}
+                />
                 <EditorialStudioCanvas />
               </div>
               <div className={styles.about__topologyPane}>

@@ -37,6 +37,7 @@
 html {
   font-size: 16px;
   scroll-behavior: smooth;
+  overflow-x: clip;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -68,13 +69,16 @@ body {
   background-color: var(--color-bg);
   color: var(--color-text-primary);
   line-height: 1.55;
-  min-height: 100vh;
-  overflow-x: hidden;
+  min-height: 100dvh;
+  overflow-x: clip;
   transition: background-color vars.$transition-smooth, color vars.$transition-smooth;
 }
 
+html.mobile-nav-locked,
 body.mobile-nav-locked {
   overflow: hidden;
+  height: 100dvh;
+  overscroll-behavior: none;
 }
 
 ::selection {

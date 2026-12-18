@@ -32,6 +32,7 @@ export function EditorialStudioCanvas() {
     if (!ctx) return;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isStatic = reducedMotion || window.innerWidth < 768;
     let rafId = 0;
     let width = 0;
     let height = 0;
@@ -42,7 +43,7 @@ export function EditorialStudioCanvas() {
 
     const observer = new MutationObserver(() => {
       palette = readThemePalette();
-      if (reducedMotion) draw();
+      if (isStatic) draw();
     });
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
@@ -206,11 +207,11 @@ export function EditorialStudioCanvas() {
       const r = canvas.getBoundingClientRect();
       pointerX = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
       pointerY = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
-      if (reducedMotion) draw();
+      if (isStatic) draw();
     };
 
     resize();
-    if (reducedMotion) {
+    if (isStatic) {
       draw();
     } else {
       tick();
@@ -218,7 +219,7 @@ export function EditorialStudioCanvas() {
 
     const ro = new ResizeObserver(() => {
       resize();
-      if (reducedMotion) draw();
+      if (isStatic) draw();
     });
     ro.observe(canvas);
     canvas.addEventListener('mousemove', onMove, { passive: true });
@@ -255,6 +256,7 @@ export function ProjectPictureCanvas({ projectId }: { projectId: string }) {
     if (!ctx) return;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isStatic = reducedMotion || window.innerWidth < 768;
     let rafId = 0;
     let width = 0;
     let height = 0;
@@ -265,7 +267,7 @@ export function ProjectPictureCanvas({ projectId }: { projectId: string }) {
 
     const observer = new MutationObserver(() => {
       palette = readThemePalette();
-      if (reducedMotion) draw();
+      if (isStatic) draw();
     });
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
@@ -464,16 +466,16 @@ export function ProjectPictureCanvas({ projectId }: { projectId: string }) {
       const r = canvas.getBoundingClientRect();
       mx = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
       my = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
-      if (reducedMotion) draw();
+      if (isStatic) draw();
     };
 
     resize();
-    if (reducedMotion) draw();
+    if (isStatic) draw();
     else tick();
 
     const ro = new ResizeObserver(() => {
       resize();
-      if (reducedMotion) draw();
+      if (isStatic) draw();
     });
     ro.observe(canvas);
     canvas.addEventListener('mousemove', onMove, { passive: true });
@@ -513,6 +515,7 @@ export function FeatureSceneCanvas({ iconName }: { iconName: 'Smartphone' | 'Map
     if (!ctx) return;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isStatic = reducedMotion || window.innerWidth < 768;
     let rafId = 0;
     let w = 0;
     let h = 0;
@@ -521,7 +524,7 @@ export function FeatureSceneCanvas({ iconName }: { iconName: 'Smartphone' | 'Map
 
     const observer = new MutationObserver(() => {
       palette = readThemePalette();
-      if (reducedMotion) draw();
+      if (isStatic) draw();
     });
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
@@ -624,12 +627,12 @@ export function FeatureSceneCanvas({ iconName }: { iconName: 'Smartphone' | 'Map
     };
 
     resize();
-    if (reducedMotion) draw();
+    if (isStatic) draw();
     else tick();
 
     const ro = new ResizeObserver(() => {
       resize();
-      if (reducedMotion) draw();
+      if (isStatic) draw();
     });
     ro.observe(canvas);
 

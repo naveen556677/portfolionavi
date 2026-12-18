@@ -191,7 +191,7 @@ export function Timeline() {
                       <div className={styles.timeline__header}>
                         <div className={styles.timeline__headerLeft}>
                           <h3 className={styles.timeline__role}>{exp.role}</h3>
-                          <h4 className={styles.timeline__company}>{exp.company}</h4>
+                          <p className={styles.timeline__company}>{exp.company}</p>
                         </div>
 
                         <div className={styles.timeline__meta}>
@@ -247,7 +247,7 @@ export function Timeline() {
                       <div className={styles.timeline__header}>
                         <div className={styles.timeline__headerLeft}>
                           <h3 className={styles.timeline__role}>{cert.title}</h3>
-                          <h4 className={styles.timeline__company}>{cert.issuer}</h4>
+                          <p className={styles.timeline__company}>{cert.issuer}</p>
                         </div>
                         <span className={styles.timeline__badgePeriod}>
                           <Award size={12} />
@@ -279,7 +279,7 @@ export function Timeline() {
                       <div className={styles.timeline__header}>
                         <div className={styles.timeline__headerLeft}>
                           <h3 className={styles.timeline__role}>{edu.degree}</h3>
-                          <h4 className={styles.timeline__company}>{edu.institution}</h4>
+                          <p className={styles.timeline__company}>{edu.institution}</p>
                         </div>
 
                         <div className={styles.timeline__meta}>

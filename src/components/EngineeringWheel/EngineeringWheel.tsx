@@ -88,9 +88,9 @@ export function EngineeringWheel() {
 
         <div className={styles.wheel__center}>
           <span className={styles.wheel__centerYear}>SINCE 2024</span>
-          <h4 className={styles.wheel__centerTitle}>
+          <h3 className={styles.wheel__centerTitle}>
             Engineered <em>End-to-End</em>
-          </h4>
+          </h3>
           <p className={styles.wheel__centerSub}>Scroll to rotate production pillars</p>
         </div>
 

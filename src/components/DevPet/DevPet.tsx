@@ -39,9 +39,9 @@ const PET_QUIPS: Record<Exclude<PetId, 'off'>, string[]> = {
 
 const SECTION_LINES: Record<string, string> = {
   home: 'Ready to build together?',
-  strengths: 'Hover cards for 3D tilt!',
-  about: 'Watch live telemetry packets!',
   projects: 'Venba & EM Agri live!',
+  skills: 'Hover cards for 3D tilt!',
+  about: 'Watch live telemetry packets!',
   experience: '1.5+ yrs shipping code',
   contact: 'Let us talk engineering!',
 };
@@ -338,15 +338,27 @@ export function DevPet() {
     const getBounds = () => {
       const vw = window.innerWidth;
       if (vw < 640) {
-        const centered = Math.max(76, Math.round(vw / 2 - 68));
-        return { minX: centered - 16, maxX: Math.min(vw - 144, centered + 16) };
+        const minSafe = 176;
+        const maxSafe = Math.max(minSafe, vw - 122);
+        const centered = Math.round((minSafe + maxSafe) / 2);
+        return { minX: Math.min(centered, maxSafe), maxX: maxSafe };
       }
       return { minX: 205, maxX: Math.max(240, vw - 175) };
     };
 
     const bounds = getBounds();
-    const initialX = window.innerWidth < 640 ? (bounds.minX + bounds.maxX) / 2 : Math.max(bounds.minX, bounds.maxX - 95);
+    const initialX = window.innerWidth < 640 ? bounds.minX : Math.max(bounds.minX, bounds.maxX - 95);
     gsap.set(dock, { x: initialX });
+
+    // On phones (< 768px), skip autonomous patrol loops and scroll-velocity loops for 60fps battery savings
+    if (prefersReducedMotion || window.innerWidth < 768) {
+      const handlePhoneResize = () => {
+        const b = getBounds();
+        gsap.set(dock, { x: b.minX });
+      };
+      window.addEventListener('resize', handlePhoneResize);
+      return () => window.removeEventListener('resize', handlePhoneResize);
+    }
 
     // Ultra-responsive head-tilt quickTo helper; eyes look up eyeRef.current dynamically across mascot swaps
     const headRotTo =

@@ -14,10 +14,9 @@ import styles from './Navbar.module.scss';
 
 const NAV_LINKS = [
   { name: 'Home', href: '#home', subtitle: 'Overview & Hero' },
-  { name: 'Capabilities', href: '#strengths', subtitle: 'Core Pillars' },
-  { name: 'About', href: '#about', subtitle: 'Stack & Topology' },
-  { name: 'Works', href: '#projects', subtitle: 'Venba & EM Agri' },
-  { name: 'Experience', href: '#experience', subtitle: 'Career & Education' },
+  { name: 'Projects', href: '#projects', subtitle: 'Venba & EM Agri' },
+  { name: 'Skills', href: '#skills', subtitle: 'Stack & Capabilities' },
+  { name: 'About', href: '#about', subtitle: 'Experience & Bio' },
   { name: 'Contact', href: '#contact', subtitle: 'Start a Build' },
 ];
 
@@ -30,7 +29,7 @@ export function Navbar() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 24);
 
-      const sections = ['home', 'strengths', 'about', 'projects', 'experience', 'contact'];
+      const sections = ['home', 'projects', 'skills', 'about', 'contact'];
       for (const sectionId of sections) {
         const el = document.getElementById(sectionId);
         if (el) {
@@ -59,11 +58,13 @@ export function Navbar() {
   }, [mobileMenuOpen]);
 
   useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.classList.add('mobile-nav-locked');
-    } else {
+    document.documentElement.classList.toggle('mobile-nav-locked', mobileMenuOpen);
+    document.body.classList.toggle('mobile-nav-locked', mobileMenuOpen);
+
+    return () => {
+      document.documentElement.classList.remove('mobile-nav-locked');
       document.body.classList.remove('mobile-nav-locked');
-    }
+    };
   }, [mobileMenuOpen]);
 
   const drawerListVariants = {
@@ -104,7 +105,7 @@ export function Navbar() {
 
             {/* Segmented Pill Nav Tray */}
             <nav className={styles.navbar__nav} aria-label="Main Navigation">
-              <ul className={styles.navbar__navTrack}>
+              <ul className={styles.navbar__navTrack} data-nav-track>
                 {NAV_LINKS.map((link) => {
                   const id = link.href.substring(1);
                   const isActive = activeSection === id;
@@ -133,7 +134,7 @@ export function Navbar() {
             </nav>
 
             {/* Right Actions */}
-            <div className={styles.navbar__actions}>
+            <div className={styles.navbar__actions} data-nav-actions>
               <div className={styles.navbar__cvDesktop}>
                 <DownloadCVButton variant="compact" label="CV" />
               </div>

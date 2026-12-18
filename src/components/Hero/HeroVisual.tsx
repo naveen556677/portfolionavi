@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useRef } from 'react';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -131,6 +132,14 @@ export function HeroVisual() {
           <div className={styles.visual__stage}>
             <div className={styles.visual__orbitRingOuter} aria-hidden="true" />
             <div ref={spinLayerRef} className={styles.visual__imageSpinWrap}>
+              <Image
+                src="/images/tech-orbit.jpg"
+                alt="Visual orbit backdrop representing Next.js, React Native, Google Maps and Firebase"
+                fill
+                sizes="(max-width: 767px) 224px, 252px"
+                priority
+                className={styles.visual__orbitBackdrop}
+              />
               <HeroOrbitArtwork />
             </div>
 

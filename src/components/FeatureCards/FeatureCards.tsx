@@ -141,13 +141,13 @@ export function FeatureCards() {
   const total = resumeData.coreStrengths.length;
 
   return (
-    <section ref={sectionRef} id="strengths" className={styles.features}>
+    <section ref={sectionRef} id="skills" className={styles.features}>
       <div className="container">
         <SectionHeading
-          badge="01 — Core Capabilities"
-          title="Engineered for Clarity, Precision & Scale"
+          badge="02 — Skills & Capabilities"
+          title="Skills Built for Precision & Scale"
           accentWord="Scale"
-          description="Four engineering pillars backed by real production delivery across cross-platform mobile, live tracking, payments, and state management."
+          description="Core engineering pillars backed by real production delivery across cross-platform mobile, live tracking, payments, and state management."
         />
 
         <div ref={gridRef} className={styles.features__grid}>
